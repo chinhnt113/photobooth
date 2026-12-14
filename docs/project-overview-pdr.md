@@ -40,7 +40,12 @@ The free web photobooths found in the scan (BeautyPlus, Floot, Airbrush, Photobo
 
 ## Frames
 
-No designer draws frames for this project. Frames are either generated or copied from existing designs, which is acceptable because the app is for personal use. If the app ever becomes public, every copied frame has to be replaced or licensed first.
+No designer draws frames for this project, and the owner has no fixed idea of what the frames should look like. The first version ships a mixed starter set from both sources:
+
+- Generated frames, drawn by code or as SVG: plain colours, gradients, and simple patterns such as checkerboard, stripes and dots.
+- Copied frames, which means recreating the common photobooth styles as original artwork: the minimal Korean four-cut strip with a caption area, the film strip with sprocket holes, the Polaroid border, and a Y2K look.
+
+Copying means copying a style, not downloading someone else's image files. The site on GitHub Pages is public, so the repo must not contain artwork taken from other products. The owner can still drop a PNG into the frames folder for private local use.
 
 A frame is data, not code: a JSON file with the canvas size and the rectangle of each slot, plus one overlay PNG with transparent windows. Adding a frame means adding those two files to the repo. Plain-colour and patterned frames can be drawn by code with no PNG at all.
 
@@ -64,6 +69,7 @@ A frame is data, not code: a JSON file with the canvas size and the rectangle of
 
 - The app is a static site with no backend. Photos never leave the device.
 - Browsers only give camera access on HTTPS or on localhost, so using the app on a phone needs an HTTPS deployment.
+- The site is hosted on GitHub Pages, deployed by a GitHub Actions workflow on every push to `main`. A project site is served from the `/photobooth/` path, so the Vite `base` option must match it.
 - A single photo is limited by the camera, usually 720p to 1080p on a webcam.
 - The pool keeps each photo as a JPEG Blob plus a small thumbnail. Holding 50 decoded full-size bitmaps runs Safari on iPhone out of memory.
 - On iPhone a plain download link saves into Files. Saving into Photos goes through the Web Share API with files, where the user taps "Save Image".
@@ -79,8 +85,3 @@ Vite, React and TypeScript, with the plain Canvas 2D API. No canvas library is n
 - With a 4-slot frame, the owner picks 4 of 50 photos, zooms and pans each, and the saved PNG matches the preview.
 - The whole frame and the single photos can both be saved, and they appear in the photo library on iOS and on Android.
 - After the page has loaded, turning the network off does not stop capture or export.
-
-## Open questions
-
-- Where the site is hosted. Any static host with HTTPS works: GitHub Pages, Cloudflare Pages or Vercel.
-- Which themed frames ship first, and whether they are generated or copied.
