@@ -1,0 +1,9 @@
+{
+  "name": "Film strip",
+  "layout": "strip-4",
+  "width": 600,
+  "height": 1800,
+  "background": { "type": "color", "color": "#151310" },
+  "slots": [{ "x": 70, "y": 52, "w": 460, "h": 400 }, { "x": 70, "y": 484, "w": 460, "h": 400 }, { "x": 70, "y": 916, "w": 460, "h": 400 }, { "x": 70, "y": 1348, "w": 460, "h": 400 }],
+  "overlay": "strip4-film.svg"
+}
