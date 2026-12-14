@@ -1,0 +1,86 @@
+# Photobooth: product brief
+
+Agreed on 2026-12-14 after a market scan of web photobooths. The owner is the only user.
+
+## Outcome
+
+The owner opens a link on a phone or a laptop, shoots up to 50 photos, picks exactly as many as the chosen frame has slots, adjusts zoom and position of each photo inside its slot, then saves the whole frame or the single photos.
+
+## Why these features
+
+The free web photobooths found in the scan (BeautyPlus, Floot, Airbrush, PhotoboothFree) count down, take exactly as many shots as the frame has slots, and drop each shot into a fixed crop. None of their descriptions mention shooting extra photos and choosing afterwards, or zooming a photo inside its slot. Those two features, plus saving single photos, are the reason this app exists.
+
+## Scope of the first version
+
+### Capture
+
+- A manual shutter button that takes one photo per press, with no timer. This is the default mode.
+- A countdown mode: press once, the photo is taken after the countdown.
+- A burst mode that keeps taking photos at a fixed interval until stopped.
+- Mirror toggle, and a switch between front and back camera.
+- Upload of existing photos from the device into the same pool.
+
+### Pool
+
+- The pool holds up to 50 photos per session.
+- A grid view of the pool, where a bad photo can be deleted.
+
+### Compose
+
+- Choose a layout: vertical strips of 3 and 4 slots and a 2x2 grid at minimum.
+- Select exactly as many photos as the layout has slots. Drag to reorder photos between slots.
+- Zoom and pan each photo inside its slot: pinch on touch screens, mouse wheel or a slider on desktop.
+- A few plain-colour frames, a few themed frames, and a few basic filters such as black and white, warm and vintage.
+
+### Save
+
+- Save the whole frame as a PNG at print resolution. A 2x6 inch strip at 300 DPI is 600x1800 pixels.
+- Save a single photo, or all selected photos at once.
+- On phones the photo must reach the photo library, not only the Files app.
+
+## Frames
+
+No designer draws frames for this project. Frames are either generated or copied from existing designs, which is acceptable because the app is for personal use. If the app ever becomes public, every copied frame has to be replaced or licensed first.
+
+A frame is data, not code: a JSON file with the canvas size and the rectangle of each slot, plus one overlay PNG with transparent windows. Adding a frame means adding those two files to the repo. Plain-colour and patterned frames can be drawn by code with no PNG at all.
+
+## Later, not in the first version
+
+- Stickers and text.
+- GIF or timelapse of the session.
+- Share link and QR code. This needs a backend and is the only planned feature that does.
+- Uploading a frame inside the app, with the slot rectangles detected from the transparent areas of the PNG.
+- A date stamp on the frame.
+
+## Non-goals
+
+- Accounts, server-side photo storage, payments.
+- Printing, DSLR tethering or any other hardware.
+- AI-generated photos.
+- Native apps.
+- In-app browsers such as the ones inside Zalo, Facebook and TikTok. The app only has to work in Safari and Chrome. When the camera cannot start, it shows a message asking the user to open the link in Safari or Chrome.
+
+## Constraints
+
+- The app is a static site with no backend. Photos never leave the device.
+- Browsers only give camera access on HTTPS or on localhost, so using the app on a phone needs an HTTPS deployment.
+- A single photo is limited by the camera, usually 720p to 1080p on a webcam.
+- The pool keeps each photo as a JPEG Blob plus a small thumbnail. Holding 50 decoded full-size bitmaps runs Safari on iPhone out of memory.
+- On iPhone a plain download link saves into Files. Saving into Photos goes through the Web Share API with files, where the user taps "Save Image".
+
+## Proposed stack
+
+Vite, React and TypeScript, with the plain Canvas 2D API. No canvas library is needed: zoom and pan in a slot are pointer events plus a cropped `drawImage`. The export draws the same slot transforms onto an offscreen canvas at print resolution, so the saved frame matches the preview.
+
+## Acceptance criteria
+
+- Shooting 50 photos in a row does not crash the tab on one iPhone in Safari and one mid-range Android phone in Chrome.
+- The manual shutter takes exactly one photo per press with no delay from a timer.
+- With a 4-slot frame, the owner picks 4 of 50 photos, zooms and pans each, and the saved PNG matches the preview.
+- The whole frame and the single photos can both be saved, and they appear in the photo library on iOS and on Android.
+- After the page has loaded, turning the network off does not stop capture or export.
+
+## Open questions
+
+- Where the site is hosted. Any static host with HTTPS works: GitHub Pages, Cloudflare Pages or Vercel.
+- Which themed frames ship first, and whether they are generated or copied.
