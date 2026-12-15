@@ -4,7 +4,7 @@ Agreed on 2026-12-14 after a market scan of web photobooths. The owner is the on
 
 ## Outcome
 
-The owner opens a link on a phone or a laptop, shoots up to 50 photos, picks exactly as many as the chosen frame has slots, adjusts zoom and position of each photo inside its slot, then saves the whole frame or the single photos.
+The owner opens a link on a phone or a laptop, shoots up to 50 photos, picks the ones for the chosen frame, adjusts zoom and position of each photo inside its slot, then saves the whole frame or the single photos.
 
 ## Why these features
 
@@ -29,7 +29,7 @@ The free web photobooths found in the scan (BeautyPlus, Floot, Airbrush, Photobo
 ### Compose
 
 - Choose a layout, named columns x rows: 1x1, 1x2, 1x3, 1x4, 2x2, 2x3, 2x4, 3x2, 3x3, and the horizontal strips 3x1 and 4x1. The picker is a row of chips, each with a small drawing of the slots, that scrolls sideways on a phone so no layout is hidden.
-- Select exactly as many photos as the layout has slots. Drag to reorder photos between slots.
+- Pick photos for the slots of the layout. Drag to reorder photos between slots. See "Copies and extras" for picking a photo twice and picking more than the frame holds.
 - Zoom and pan each photo inside its slot: pinch and drag on touch screens, mouse wheel and drag on desktop.
 - An edit bar for the selected photo sits directly under the frame, in view on a phone without scrolling. It names the photo it edits and holds zoom out, a zoom slider, zoom in, flip, and a reset that returns zoom and position to the default. Tapping a photo on the frame or in the tray selects it.
 - Flipping a photo keeps its zoom and position: the same part of the picture stays in the slot, mirrored. The original JPEG is never re-encoded by a flip, so flipping back gives the original bytes.
@@ -62,6 +62,21 @@ On 2026-12-15 the owner asked for many more frames in every genre, with a lean t
 The stickers are drawn once in `src/frames/motifs.svg` and shared by the overlays. Every drawing is original: no characters, logos or brand marks from other products, and no downloaded image files. Text inside an overlay uses system fonts, because an SVG drawn onto a canvas cannot load web fonts, so a caption can look slightly different from one device to the next.
 
 Print size stays near 600 pixels per strip column: 600x1800 for vertical strips, 1200x1800 for two columns, 1800x1200 and 1800x1800 for three, 1800x600 for horizontal strips. No canvas is longer than 2400 pixels, which keeps the export inside the canvas limits of Safari on iPhone.
+
+## Copies and extras
+
+Added on 2026-12-15, after the owner asked to pick the same photo more than once and to pick more photos than the frame needs.
+
+- The pick list is an ordered list of picks. A pick is a photo with its own zoom and position, so one photo can fill several slots with a different crop in each. Flip stays with the photo and turns every copy.
+- Adding a copy is its own press. In the Pool a picked photo shows "Use again", and once it has copies a minus, the count and a plus. In Compose "Use again" copies the selected photo. A tap on a pool photo only picks it or unpicks it, and a second tap on the same card within 0.4 seconds is ignored, so a double tap cannot add a copy.
+- Removing one copy and removing all are different controls. Minus in the Pool takes the last copy, "Remove" in Compose takes the selected one, and a tap on the pool photo takes every copy.
+- A pool card shows every place its photo holds in the list, for example 1 and 3. Past six places it shows the first six and a count of the rest.
+- The list can be longer than the frame. The frame uses the first picks, one per slot, and the rest are extras. Wherever the count is shown, the app says it with the numbers: "6 picked, this frame holds 4. The first 4 are used." This is a note, not an error, and Compose and saving stay available.
+- In Compose the extras sit in a second row under the slots, marked as not in the frame. Dragging an extra onto a slot swaps the two.
+- Changing the layout never drops a pick. More slots take extras in, fewer slots leave more picks as extras.
+- The list stops at 24 picks, and the screens say so when it is reached. The largest frame has 9 slots.
+- Deleting a photo from the pool removes every copy of it from the list.
+- The stored session keeps the whole list, repeats and extras included, and a session stored before this change still loads.
 
 ## Surviving accidents
 
@@ -110,5 +125,7 @@ Vite, React and TypeScript, with the plain Canvas 2D API. No canvas library is n
 - Shooting 50 photos in a row does not crash the tab on one iPhone in Safari and one mid-range Android phone in Chrome.
 - The manual shutter takes exactly one photo per press with no delay from a timer.
 - With a 4-slot frame, the owner picks 4 of 50 photos, zooms and pans each, and the saved PNG matches the preview.
+- One photo placed in two slots with a different zoom in each shows both crops in the saved PNG.
+- With 6 picks and a 4-slot frame, the frame uses the first 4, saving works, and switching layouts and reloading lose none of the 6.
 - The whole frame and the single photos can both be saved, and they appear in the photo library on iOS and on Android.
 - After the page has loaded, turning the network off does not stop capture or export.
