@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import type { Frame } from '../lib/frames.ts'
 import { photoFile, type Photo } from '../lib/photo-pool.ts'
 import type { SlotContent } from '../lib/render-frame.ts'
@@ -14,10 +15,13 @@ type Props = {
   onToggle: (photoId: string) => void
   onFlip: (photoId: string) => void
   onDelete: (photoId: string) => void
+  /** Deletes every photo and the frame being made, from the screen and from the device. */
+  onStartOver: () => void
   onCompose: () => void
 }
 
-export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onFlip, onDelete, onCompose }: Props) {
+export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onFlip, onDelete, onStartOver, onCompose }: Props) {
+  const confirm = useRef<HTMLDialogElement>(null)
   const needed = frame.slots.length
   const picked = slots.map((slot) => photos.find((p) => p.id === slot.photoId)!)
   const ready = picked.length === needed
@@ -26,6 +30,12 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onFl
     <section className="pool">
       <div className="pool-head">
         <h2 className="title">{needed === 1 ? 'Pick 1 photo' : `Pick ${needed} photos`}</h2>
+        {photos.length > 0 && (
+          <button className="start-over" aria-label="Start over" title="Start over" onClick={() => confirm.current?.showModal()}>
+            <Icon name="trash" />
+            <span>Start over</span>
+          </button>
+        )}
         <LayoutPicker frames={frames} frame={frame} onFrame={onFrame} />
       </div>
 
@@ -68,6 +78,21 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onFl
           )
         })}
       </ul>
+
+      {/* The photos now outlive the tab, so emptying the booth is a choice the user makes, and one that asks first. */}
+      <dialog ref={confirm} className="confirm" aria-labelledby="start-over-title">
+        <Mascot />
+        <h2 id="start-over-title">Start over?</h2>
+        <p>
+          This deletes {photos.length === 1 ? 'the photo' : `all ${photos.length} photos`} in the pool and the frame you were making from this device. Photos you already saved stay where you saved them.
+        </p>
+        <form method="dialog">
+          <button>Keep them</button>
+          <button className="primary" onClick={onStartOver}>
+            Delete everything
+          </button>
+        </form>
+      </dialog>
 
       <div className="actionbar">
         <div className="pips" aria-hidden="true">

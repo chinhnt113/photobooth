@@ -6,8 +6,8 @@ const THUMB_EDGE = 360
 // ponytail: uploads are scaled down to this long edge, enough for a 1200x1800 print. Raise it if frames get bigger.
 const MAX_EDGE = 2048
 
-// `blob` is always the photo as it was shot. `flipped` says to show and save it mirrored left to right, so the flip is a flag and never a re-encode of the original.
-export type Photo = { id: string; blob: Blob; thumbUrl: string; width: number; height: number; flipped: boolean }
+// `blob` is always the photo as it was shot. `flipped` says to show and save it mirrored left to right, so the flip is a flag and never a re-encode of the original. `thumb` is the small JPEG behind `thumbUrl`; it is kept so the thumbnail can be stored and shown again after a reload.
+export type Photo = { id: string; blob: Blob; thumb: Blob; thumbUrl: string; width: number; height: number; flipped: boolean }
 
 // Two canvases reused for every photo. iOS Safari caps total canvas memory and frees it lazily, so a fresh canvas per shot can hit the cap during a long burst.
 const fullCanvas = document.createElement('canvas')
@@ -36,7 +36,7 @@ export async function makePhoto(source: CanvasImageSource, sw: number, sh: numbe
 
   // toBlob snapshots the canvas when it is called, so both calls are made before the first await.
   const [blob, thumb] = await Promise.all([toJpeg(fullCanvas, 0.92), toJpeg(thumbCanvas, 0.7)])
-  return { id: crypto.randomUUID(), blob, thumbUrl: URL.createObjectURL(thumb), width, height, flipped: false }
+  return { id: crypto.randomUUID(), blob, thumb, thumbUrl: URL.createObjectURL(thumb), width, height, flipped: false }
 }
 
 /** Decode a Blob through an <img>, which applies the EXIF rotation of phone photos. */

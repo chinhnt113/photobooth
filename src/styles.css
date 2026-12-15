@@ -136,13 +136,15 @@ button:active:not(:disabled) {
 /* Jelly buttons: the ones that stand on the page have a lip underneath and sink onto it when pressed. */
 button.primary,
 .actionbar button,
-.callout button {
+.callout button,
+.confirm button {
   box-shadow: 0 3px 0 var(--edge);
 }
 
 button.primary:active:not(:disabled),
 .actionbar button:active:not(:disabled),
-.callout button:active:not(:disabled) {
+.callout button:active:not(:disabled),
+.confirm button:active:not(:disabled) {
   transform: translateY(3px);
   box-shadow: 0 0 0 var(--edge);
 }
@@ -397,6 +399,16 @@ h1 {
   /* Leaves the status line room for its two short lines. */
   .actionbar button.primary {
     padding: 0 var(--s3);
+  }
+
+  /* The bin alone; its name is in the button's label. */
+  .pool-head .start-over span {
+    display: none;
+  }
+
+  .pool-head .start-over {
+    width: 44px;
+    padding: 0;
   }
 
   .actionbar .status strong {
@@ -779,6 +791,72 @@ button.glass[aria-pressed='true'] {
   margin: 0;
   font: 800 1.625rem/1.15 var(--font-display);
   letter-spacing: -0.01em;
+}
+
+/* On a phone the title and "Start over" share the first row and the layout chips take the second. */
+.pool-head .title {
+  flex: 1;
+}
+
+.pool-head .layouts {
+  order: 1;
+}
+
+.start-over {
+  padding: 0 var(--s3);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.start-over .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Asks before anything is deleted. */
+.confirm {
+  width: min(22rem, calc(100vw - 2 * var(--s4)));
+  padding: var(--s5);
+  border: 2px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--paper-raised);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: var(--shadow-print);
+}
+
+.confirm[open] {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  animation: pop 260ms var(--bounce);
+}
+
+.confirm::backdrop {
+  background: rgb(59 29 46 / 0.55);
+}
+
+.confirm h2,
+.confirm p {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.confirm h2 {
+  font: 800 1.375rem/1.15 var(--font-display);
+}
+
+.confirm form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+/* Told once, at the top of whichever screen is open, when this device cannot keep the photos. */
+.notice {
+  margin-bottom: var(--s4);
 }
 
 /* A sparkle after the title. It is a picture inside the stylesheet, so nothing is fetched. */
@@ -1373,6 +1451,11 @@ button.glass[aria-pressed='true'] {
   /* With a mouse there is no sideways swipe, so the chips wrap. */
   .layouts {
     flex-wrap: wrap;
+  }
+
+  /* Room for the title, the chips and "Start over" in one row. */
+  .pool-head .layouts {
+    order: 0;
   }
 
   .frame-list {
