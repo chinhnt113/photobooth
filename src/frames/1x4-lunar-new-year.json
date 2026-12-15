@@ -1,0 +1,8 @@
+{
+  "name": "Lunar New Year",
+  "width": 600,
+  "height": 1800,
+  "background": { "type": "color", "color": "#c8102e" },
+  "grid": { "cols": 1, "rows": 4, "margin": [30, 30, 150, 30], "gap": 20 },
+  "overlay": "1x4-lunar-new-year.svg"
+}

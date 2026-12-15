@@ -1,0 +1,9 @@
+{
+  "name": "Cotton candy",
+  "width": 1800,
+  "height": 1200,
+  "background": { "type": "gradient", "colors": ["#ffd1e8", "#e2d4ff", "#cdeaff"] },
+  "grid": { "cols": 3, "rows": 2, "margin": [45, 45, 165, 45], "gap": 30 },
+  "radius": 44,
+  "overlay": "3x2-cotton-candy.svg"
+}

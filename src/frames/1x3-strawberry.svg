@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <rect x="80" y="1694" width="440" height="78" rx="39" fill="#fff"/>
+  <text class="round mid" x="300" y="1747" font-size="42" fill="#e5446d">strawberry milk</text>
+  <g fill="#ff5d73">
+    <use href="#strawberry" transform="translate(96 1672) rotate(-16) scale(0.85)"/>
+    <use href="#strawberry" transform="translate(504 1672) rotate(16) scale(0.85)"/>
+    <!-- Two berries sit on the corners between the photos on purpose. -->
+    <use href="#strawberry" transform="translate(42 562) rotate(-10) scale(0.55)"/>
+    <use href="#strawberry" transform="translate(558 1106) rotate(12) scale(0.55)"/>
+  </g>
+  <use href="#heart" fill="#ff8fa3" transform="translate(300 1664) scale(0.3)"/>
+</svg>

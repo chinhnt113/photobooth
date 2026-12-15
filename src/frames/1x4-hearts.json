@@ -1,0 +1,9 @@
+{
+  "name": "Hearts",
+  "width": 600,
+  "height": 1800,
+  "background": { "type": "dots", "colors": ["#ffe6ee", "#ffc9d9"], "size": 40 },
+  "grid": { "cols": 1, "rows": 4, "margin": [30, 30, 150, 30], "gap": 20 },
+  "radius": 30,
+  "overlay": "1x4-hearts.svg"
+}

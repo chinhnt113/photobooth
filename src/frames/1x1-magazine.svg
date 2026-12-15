@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600">
+  <g class="sans" font-size="22" letter-spacing="6" fill="#1d1b18">
+    <text x="60" y="48">ISSUE No. 01</text>
+    <text x="1140" y="48" text-anchor="end">THE COVER STAR EDITION</text>
+  </g>
+  <text class="serif mid" x="612" y="212" font-size="190" font-weight="700" letter-spacing="24" fill="#c8102e">BOOTH</text>
+  <rect x="60" y="228" width="1080" height="5" fill="#1d1b18"/>
+  <g fill="#1d1b18">
+    <text class="serif" x="60" y="1492" font-size="64" font-style="italic" font-weight="700">The cover star</text>
+    <text class="sans" x="60" y="1544" font-size="24" letter-spacing="5">ALL SMILES, NO RETAKES + BEHIND THE CURTAIN</text>
+    <!-- A made-up barcode -->
+    <path d="M960 1446v96h8v-96z M974 1446v96h3v-96z M984 1446v96h10v-96z M1000 1446v96h4v-96z M1010 1446v96h4v-96z M1022 1446v96h9v-96z M1036 1446v96h3v-96z M1046 1446v96h7v-96z M1060 1446v96h3v-96z M1068 1446v96h10v-96z M1084 1446v96h4v-96z M1094 1446v96h8v-96z M1108 1446v96h3v-96z M1116 1446v96h6v-96z M1128 1446v96h12v-96z"/>
+  </g>
+</svg>

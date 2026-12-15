@@ -1,8 +1,0 @@
-{
-  "name": "Stripes",
-  "layout": "strip-3",
-  "width": 600,
-  "height": 1800,
-  "background": { "type": "stripes", "colors": ["#fff4d6", "#f4a261"], "size": 34 },
-  "slots": [{ "x": 30, "y": 30, "w": 540, "h": 520 }, { "x": 30, "y": 574, "w": 540, "h": 520 }, { "x": 30, "y": 1118, "w": 540, "h": 520 }]
-}

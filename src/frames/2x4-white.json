@@ -1,0 +1,7 @@
+{
+  "name": "White",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "color", "color": "#ffffff" },
+  "grid": { "cols": 2, "rows": 4, "margin": [30, 30, 150, 30], "gap": [60, 20] }
+}

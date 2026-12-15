@@ -1,0 +1,7 @@
+{
+  "name": "Cream",
+  "width": 600,
+  "height": 1000,
+  "background": { "type": "color", "color": "#f7f0e1" },
+  "grid": { "cols": 1, "rows": 2, "margin": [30, 30, 150, 30], "gap": 20 }
+}

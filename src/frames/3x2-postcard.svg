@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <!-- Airmail edge -->
+  <pattern id="airmail" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="30" height="120" fill="#d7263d"/><rect x="60" width="30" height="120" fill="#2f5fa8"/>
+  </pattern>
+  <path d="M0 0H1800V1200H0z M26 26V1174H1774V26z" fill="url(#airmail)" fill-rule="evenodd"/>
+  <text class="script" x="96" y="1136" font-size="96" fill="#2f5fa8">Wish you were here</text>
+  <!-- Postmark and stamp -->
+  <g fill="none" stroke="#8a8494" stroke-width="4" stroke-linecap="round">
+    <circle cx="1440" cy="1100" r="52"/><circle cx="1440" cy="1100" r="38"/>
+    <path d="M1230 1076 q20 -16 40 0 t40 0 t40 0 M1230 1100 q20 -16 40 0 t40 0 t40 0 M1230 1124 q20 -16 40 0 t40 0 t40 0"/>
+  </g>
+  <rect x="1560" y="1042" width="150" height="116" fill="#fff" stroke="#c9b98f" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <use href="#sun" fill="#ffb347" transform="translate(1635 1100) scale(0.8)"/>
+</svg>

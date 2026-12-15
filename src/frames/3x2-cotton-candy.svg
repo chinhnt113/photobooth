@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <g fill="#fff">
+    <use href="#cloud" transform="translate(160 1124) scale(2)"/>
+    <use href="#cloud" transform="translate(1640 1124) scale(2)"/>
+    <use href="#sparkle" transform="translate(480 1090) scale(0.36)"/>
+    <use href="#sparkle" transform="translate(1320 1090) scale(0.36)"/>
+  </g>
+  <g fill="#ff8fb3">
+    <use href="#heart" transform="translate(350 1130) rotate(-12) scale(0.6)"/>
+    <use href="#heart" transform="translate(1450 1130) rotate(12) scale(0.6)"/>
+    <!-- Two hearts sit where four photos meet, on purpose. -->
+    <use href="#heart" transform="translate(610 542) scale(0.5)"/>
+    <use href="#heart" transform="translate(1190 542) scale(0.5)"/>
+  </g>
+  <text class="round mid" x="900" y="1152" font-size="88" fill="#b65fa6">best day ever</text>
+</svg>

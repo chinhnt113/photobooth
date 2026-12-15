@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <!-- A gold line around every photo -->
+  <g fill="none" stroke="#f2c14e" stroke-width="3">
+    <rect x="42" y="42" width="551" height="381"/>
+    <rect x="607" y="42" width="551" height="381"/>
+    <rect x="42" y="437" width="551" height="381"/>
+    <rect x="607" y="437" width="551" height="381"/>
+    <rect x="42" y="832" width="551" height="381"/>
+    <rect x="607" y="832" width="551" height="381"/>
+    <rect x="42" y="1227" width="551" height="381"/>
+    <rect x="607" y="1227" width="551" height="381"/>
+  </g>
+  <use href="#cap" fill="#3c5aa6" transform="translate(600 1668) scale(1.3)"/>
+  <text class="serif mid" x="600" y="1774" font-size="62" font-weight="700" letter-spacing="6" fill="#f2c14e">CONGRATS, GRAD!</text>
+  <g fill="#f2c14e">
+    <use href="#sparkle" transform="translate(300 1668) scale(0.5)"/>
+    <use href="#sparkle" transform="translate(900 1668) scale(0.5)"/>
+    <use href="#sparkle" transform="translate(160 1700) scale(0.28)"/>
+    <use href="#sparkle" transform="translate(1040 1700) scale(0.28)"/>
+    <use href="#star" transform="translate(430 1650) rotate(-12) scale(0.26)"/>
+    <use href="#star" transform="translate(770 1650) rotate(12) scale(0.26)"/>
+  </g>
+</svg>

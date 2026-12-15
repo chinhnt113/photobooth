@@ -1,0 +1,9 @@
+{
+  "name": "Sticker sheet",
+  "width": 1800,
+  "height": 1800,
+  "background": { "type": "dots", "colors": ["#fff8dc", "#ffeaa8"], "size": 50 },
+  "grid": { "cols": 3, "rows": 3, "margin": [45, 45, 195, 45], "gap": 30 },
+  "radius": 40,
+  "overlay": "3x3-stickers.svg"
+}

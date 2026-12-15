@@ -1,0 +1,9 @@
+{
+  "name": "Cloud nine",
+  "width": 1200,
+  "height": 1500,
+  "background": { "type": "gradient", "colors": ["#cfe9ff", "#e9dcff", "#ffe3f1"] },
+  "grid": { "cols": 1, "rows": 1, "margin": [100, 100, 300, 100], "gap": 0 },
+  "radius": 70,
+  "overlay": "1x1-cloud.svg"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Ribbon",
+  "width": 600,
+  "height": 1000,
+  "background": { "type": "gingham", "colors": ["#fff6f9", "#ffc2d4"], "size": 30 },
+  "grid": { "cols": 1, "rows": 2, "margin": [30, 30, 150, 30], "gap": 20 },
+  "radius": 28,
+  "overlay": "1x2-ribbon.svg"
+}

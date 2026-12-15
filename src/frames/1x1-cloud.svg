@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <!-- Two small clouds sit on the corners of the photo on purpose. -->
+  <g fill="#fff">
+    <use href="#cloud" transform="translate(150 100) scale(1.5)"/>
+    <use href="#cloud" transform="translate(1070 1196) scale(1.7)"/>
+    <use href="#cloud" transform="translate(160 1340) scale(2.4)"/>
+    <use href="#cloud" transform="translate(1040 1360) scale(2.4)"/>
+  </g>
+  <g fill="#ffe08a">
+    <use href="#star" transform="translate(330 1262) rotate(-12) scale(0.4)"/>
+    <use href="#star" transform="translate(880 1258) rotate(14) scale(0.5)"/>
+    <use href="#sparkle" fill="#fff" transform="translate(1000 60) scale(0.4)"/>
+    <use href="#sparkle" fill="#fff" transform="translate(250 1452) scale(0.3)"/>
+  </g>
+  <text class="round mid" x="600" y="1372" font-size="96" fill="#6f7fd1">cloud nine</text>
+  <text class="round mid" x="600" y="1436" font-size="34" letter-spacing="6" fill="#a79be0">head in the clouds</text>
+</svg>

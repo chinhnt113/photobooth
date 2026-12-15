@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <text class="round mid" x="600" y="1744" font-size="136" fill="#f08a24">BOO!</text>
+  <use href="#pumpkin" fill="#f08a24" transform="translate(150 1704) scale(1.5)"/>
+  <use href="#ghost" fill="#fff" transform="translate(340 1694) rotate(-8) scale(1.1)"/>
+  <use href="#ghost" fill="#fff" transform="translate(860 1694) rotate(8) scale(1.1)"/>
+  <use href="#moon" fill="#ffe9a3" transform="translate(1058 1696) scale(1.4)"/>
+  <!-- Two bats fly across the edges of the photos on purpose. -->
+  <g fill="#0d0818">
+    <use href="#bat" transform="translate(600 548) rotate(-6) scale(0.9)"/>
+    <use href="#bat" transform="translate(600 1068) rotate(6) scale(0.9)"/>
+  </g>
+</svg>

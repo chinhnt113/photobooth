@@ -1,0 +1,9 @@
+{
+  "name": "Halloween",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "gradient", "colors": ["#1b1230", "#3b2060", "#6b2d6b"] },
+  "grid": { "cols": 2, "rows": 3, "margin": [50, 50, 230, 50], "gap": 40 },
+  "radius": 24,
+  "overlay": "2x3-halloween.svg"
+}

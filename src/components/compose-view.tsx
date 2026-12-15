@@ -44,11 +44,12 @@ function useSlotImages(photos: Photo[], slots: SlotContent[]) {
 
 function FrameThumb({ frame }: { frame: Frame }) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const scale = 96 / frame.height
+  // Fits a box 132 px wide and 96 px tall, so a horizontal strip does not stretch the list.
+  const scale = Math.min(96 / frame.height, 132 / frame.width)
   useEffect(() => {
     renderFrame(ref.current!.getContext('2d')!, frame, [], NO_IMAGES, NO_FLIPS, 'none', scale)
   }, [frame, scale])
-  return <canvas ref={ref} width={Math.round(frame.width * scale)} height={96} />
+  return <canvas ref={ref} width={Math.round(frame.width * scale)} height={Math.round(frame.height * scale)} />
 }
 
 export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onSlots, onFilter, onFlip, onOpenPool }: Props) {

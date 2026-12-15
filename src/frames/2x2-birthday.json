@@ -1,0 +1,9 @@
+{
+  "name": "Birthday",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "gradient", "colors": ["#ffe29a", "#ffb7c5", "#c5b3ff"] },
+  "grid": { "cols": 2, "rows": 2, "margin": [50, 50, 250, 50], "gap": 40 },
+  "radius": 40,
+  "overlay": "2x2-birthday.svg"
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <path d="M0 1726 q50 -30 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V1800 H0z" fill="#8fdcf7"/>
+  <path d="M-50 1760 q50 -30 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V1800 H-50z" fill="#3fb4e6"/>
+  <text class="round mid" x="600" y="1700" font-size="116" letter-spacing="6" fill="#fff" stroke="#2a9fd6" stroke-width="10" stroke-linejoin="round" paint-order="stroke">SUMMER</text>
+  <use href="#popsicle" fill="#ff8fa3" transform="translate(150 1650) rotate(-12) scale(1.2)"/>
+  <use href="#star" fill="#ff9f7a" transform="translate(1050 1650) rotate(15)"/>
+  <!-- The sun sits on the corner of the first photo on purpose. -->
+  <use href="#sun" fill="#ffc94d" transform="translate(66 66) scale(1.5)"/>
+</svg>

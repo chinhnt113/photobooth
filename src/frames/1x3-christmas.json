@@ -1,0 +1,9 @@
+{
+  "name": "Christmas",
+  "width": 600,
+  "height": 1800,
+  "background": { "type": "dots", "colors": ["#1f5c3f", "#2a6e4c"], "size": 36 },
+  "grid": { "cols": 1, "rows": 3, "margin": [30, 30, 162, 30], "gap": 24 },
+  "radius": 16,
+  "overlay": "1x3-christmas.svg"
+}

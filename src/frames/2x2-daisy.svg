@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <g fill="#fff">
+    <!-- Daisies sit on the rounded corners of the photos on purpose. -->
+    <use href="#daisy" transform="translate(600 800) rotate(20) scale(1.3)"/>
+    <use href="#daisy" transform="translate(62 62) scale(0.9)"/>
+    <use href="#daisy" transform="translate(1138 1538) rotate(15)"/>
+    <use href="#daisy" transform="translate(160 1676) rotate(10) scale(1.5)"/>
+    <use href="#daisy" transform="translate(1040 1676) rotate(-10) scale(1.5)"/>
+    <use href="#daisy" transform="translate(300 1606) scale(0.6)"/>
+    <use href="#daisy" transform="translate(900 1606) rotate(25) scale(0.6)"/>
+  </g>
+  <text class="round mid" x="600" y="1712" font-size="78" fill="#3f8f5f">hello sunshine</text>
+</svg>

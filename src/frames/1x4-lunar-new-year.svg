@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <!-- A gold line around every photo -->
+  <g fill="none" stroke="#f2c14e" stroke-width="4">
+    <rect x="22" y="22" width="556" height="406"/>
+    <rect x="22" y="432" width="556" height="406"/>
+    <rect x="22" y="842" width="556" height="406"/>
+    <rect x="22" y="1252" width="556" height="406"/>
+  </g>
+  <use href="#lantern" fill="#ff5a47" transform="translate(72 1726) scale(0.9)"/>
+  <use href="#lantern" fill="#ff5a47" transform="translate(528 1726) scale(0.9)"/>
+  <g class="serif mid" font-size="44" font-weight="700" letter-spacing="5" fill="#f2c14e">
+    <text x="300" y="1722">HAPPY</text>
+    <text x="300" y="1772">NEW YEAR</text>
+  </g>
+  <!-- Blossoms sit on the corners of the photos on purpose. -->
+  <use href="#flower" fill="#fff0a8" transform="translate(36 36) scale(0.5)"/>
+  <use href="#flower" fill="#ffc2d1" transform="translate(566 430) rotate(20) scale(0.42)"/>
+  <use href="#flower" fill="#fff0a8" transform="translate(34 840) rotate(-15) scale(0.42)"/>
+  <use href="#flower" fill="#ffc2d1" transform="translate(566 1250) rotate(30) scale(0.42)"/>
+</svg>

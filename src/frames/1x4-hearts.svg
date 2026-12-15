@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <use href="#heart" fill="#ff9ebb" transform="translate(186 1706) rotate(-12) scale(0.8)"/>
+  <use href="#heart" fill="#ff5c8a" transform="translate(300 1708) scale(1.2)"/>
+  <use href="#heart" fill="#ff9ebb" transform="translate(414 1706) rotate(12) scale(0.8)"/>
+  <text class="round mid" x="300" y="1784" font-size="30" letter-spacing="4" fill="#e5446d">love you lots</text>
+  <g fill="#ff7aa8">
+    <use href="#heart" transform="translate(34 432) rotate(-10) scale(0.36)"/>
+    <use href="#heart" transform="translate(566 842) rotate(10) scale(0.36)"/>
+    <use href="#heart" transform="translate(34 1252) rotate(-10) scale(0.36)"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "Starry night",
+  "width": 600,
+  "height": 1800,
+  "background": { "type": "gradient", "colors": ["#1b1f4b", "#3a2f7a", "#7a4fa3"] },
+  "grid": { "cols": 1, "rows": 4, "margin": [30, 30, 150, 30], "gap": 20 },
+  "radius": 24,
+  "overlay": "1x4-starry.svg"
+}

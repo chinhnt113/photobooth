@@ -1,0 +1,8 @@
+{
+  "name": "Graduation",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "gradient", "colors": ["#16213f", "#27396b"] },
+  "grid": { "cols": 2, "rows": 4, "margin": [50, 50, 200, 50], "gap": 30 },
+  "overlay": "2x4-graduation.svg"
+}

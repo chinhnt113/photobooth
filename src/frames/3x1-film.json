@@ -1,0 +1,9 @@
+{
+  "name": "Film roll",
+  "width": 1800,
+  "height": 600,
+  "background": { "type": "color", "color": "#151310" },
+  "grid": { "cols": 3, "rows": 1, "margin": [80, 40, 80, 40], "gap": 32 },
+  "radius": 6,
+  "overlay": "3x1-film.svg"
+}

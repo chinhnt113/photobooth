@@ -1,9 +1,0 @@
-{
-  "name": "Polaroid",
-  "layout": "single",
-  "width": 1050,
-  "height": 1260,
-  "background": { "type": "color", "color": "#fbfaf6" },
-  "slots": [{ "x": 60, "y": 60, "w": 930, "h": 930 }],
-  "overlay": "polaroid.svg"
-}

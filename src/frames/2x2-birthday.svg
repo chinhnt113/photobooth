@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <rect width="1200" height="1800" fill="url(#confetti)" mask="url(#windows)"/>
+  <rect x="190" y="1612" width="820" height="140" rx="70" fill="#fff"/>
+  <text class="round mid" x="600" y="1711" font-size="82" fill="#ff5c8a">HAPPY BIRTHDAY</text>
+  <use href="#balloon" fill="#7cc6f5" transform="translate(96 1672) rotate(-8) scale(1.5)"/>
+  <use href="#balloon" fill="#ffd84d" transform="translate(1104 1672) rotate(8) scale(1.5)"/>
+</svg>

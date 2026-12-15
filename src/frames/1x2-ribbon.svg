@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000" viewBox="0 0 600 1000">
+  <rect x="140" y="912" width="320" height="66" rx="33" fill="#fff"/>
+  <text class="round mid" x="300" y="959" font-size="40" fill="#e5446d">with love</text>
+  <!-- The bows are tied over the edges of the photos on purpose. -->
+  <use href="#bow" fill="#ff8fb3" transform="translate(300 864)"/>
+  <use href="#bow" fill="#ff8fb3" transform="translate(300 440) scale(0.55)"/>
+  <use href="#heart" fill="#ff7aa8" transform="translate(80 946) rotate(-14) scale(0.5)"/>
+  <use href="#heart" fill="#ff7aa8" transform="translate(520 946) rotate(14) scale(0.5)"/>
+</svg>

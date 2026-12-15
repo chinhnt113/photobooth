@@ -1,0 +1,8 @@
+{
+  "name": "Newspaper",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "color", "color": "#efe9dc" },
+  "grid": { "cols": 2, "rows": 3, "margin": [320, 60, 140, 60], "gap": 40 },
+  "overlay": "2x3-newspaper.svg"
+}

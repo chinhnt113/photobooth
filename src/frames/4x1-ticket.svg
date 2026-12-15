@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600">
+  <g fill="none" stroke="#b5483a">
+    <rect x="14" y="14" width="1772" height="572" rx="18" stroke-width="5"/>
+    <path d="M130 22 V578 M1670 22 V578" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>
+  </g>
+  <g fill="#b5483a">
+    <g class="serif mid" font-weight="700">
+      <text font-size="50" letter-spacing="8" transform="translate(90 300) rotate(-90)">ADMIT ONE</text>
+      <text font-size="50" letter-spacing="8" transform="translate(1710 300) rotate(90)">ADMIT ONE</text>
+      <text x="900" y="46" font-size="24" letter-spacing="10">PHOTO BOOTH  /  ONE NIGHT ONLY</text>
+      <text x="900" y="574" font-size="24" letter-spacing="10">KEEP THIS TICKET  /  No. 0001</text>
+    </g>
+    <use href="#star" transform="translate(72 70) scale(0.3)"/>
+    <use href="#star" transform="translate(72 530) scale(0.3)"/>
+    <use href="#star" transform="translate(1728 70) scale(0.3)"/>
+    <use href="#star" transform="translate(1728 530) scale(0.3)"/>
+  </g>
+</svg>

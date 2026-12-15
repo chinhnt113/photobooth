@@ -1,0 +1,9 @@
+{
+  "name": "Double film",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "color", "color": "#151310" },
+  "grid": { "cols": 2, "rows": 4, "margin": [52, 70, 52, 70], "gap": [140, 32] },
+  "radius": 6,
+  "overlay": "2x4-film.svg"
+}

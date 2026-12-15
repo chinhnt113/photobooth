@@ -1,8 +1,0 @@
-{
-  "name": "Pink",
-  "layout": "strip-3",
-  "width": 600,
-  "height": 1800,
-  "background": { "type": "color", "color": "#f6c1d0" },
-  "slots": [{ "x": 30, "y": 30, "w": 540, "h": 520 }, { "x": 30, "y": 574, "w": 540, "h": 520 }, { "x": 30, "y": 1118, "w": 540, "h": 520 }]
-}

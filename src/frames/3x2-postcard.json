@@ -1,0 +1,8 @@
+{
+  "name": "Postcard",
+  "width": 1800,
+  "height": 1200,
+  "background": { "type": "color", "color": "#fdf6e3" },
+  "grid": { "cols": 3, "rows": 2, "margin": [60, 60, 180, 60], "gap": 30 },
+  "overlay": "3x2-postcard.svg"
+}

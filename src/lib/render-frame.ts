@@ -78,6 +78,18 @@ export function renderFrame(
       ctx.putImageData(pixels, x, y)
     }
   })
+  if (frame.radius) {
+    // Rounded photo corners: paint the background again over the corner of every slot. Clipping the photo instead would let a filter recolour the background in those corners.
+    ctx.save()
+    ctx.beginPath()
+    for (const slot of frame.slots) {
+      ctx.rect(slot.x, slot.y, slot.w, slot.h)
+      ctx.roundRect(slot.x, slot.y, slot.w, slot.h, frame.radius)
+    }
+    ctx.clip('evenodd')
+    drawBackground(ctx, frame)
+    ctx.restore()
+  }
   if (frame.overlayImage) ctx.drawImage(frame.overlayImage, 0, 0, frame.width, frame.height)
   ctx.restore()
 }

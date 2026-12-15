@@ -1,0 +1,8 @@
+{
+  "name": "Cover star",
+  "width": 1200,
+  "height": 1600,
+  "background": { "type": "color", "color": "#f4efe6" },
+  "grid": { "cols": 1, "rows": 1, "margin": [250, 60, 190, 60], "gap": 0 },
+  "overlay": "1x1-magazine.svg"
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <!-- A sunrise of five bands -->
+  <circle cx="600" cy="1800" r="230" fill="#c8553d"/>
+  <circle cx="600" cy="1800" r="185" fill="#e98a3c"/>
+  <circle cx="600" cy="1800" r="140" fill="#f2c14e"/>
+  <circle cx="600" cy="1800" r="95" fill="#5b8c85"/>
+  <circle cx="600" cy="1800" r="50" fill="#f6e7c8"/>
+  <g font-family="'Cooper Black', 'Arial Rounded MT Bold', 'Arial Black', Georgia, serif" font-size="92" font-weight="900" text-anchor="middle" fill="#c8553d">
+    <text x="196" y="1742">GOOD</text>
+    <text x="1004" y="1742">VIBES</text>
+  </g>
+  <use href="#daisy" fill="#e98a3c" transform="translate(196 1612) scale(0.55)"/>
+  <use href="#daisy" fill="#5b8c85" transform="translate(1004 1612) rotate(20) scale(0.55)"/>
+</svg>

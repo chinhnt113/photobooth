@@ -1,0 +1,8 @@
+{
+  "name": "Checkerboard",
+  "layout": "2x2",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "checker", "colors": ["#ffffff", "#1f1f1f"], "size": 50 },
+  "slots": [{ "x": 50, "y": 50, "w": 530, "h": 730 }, { "x": 620, "y": 50, "w": 530, "h": 730 }, { "x": 50, "y": 820, "w": 530, "h": 730 }, { "x": 620, "y": 820, "w": 530, "h": 730 }]
+}

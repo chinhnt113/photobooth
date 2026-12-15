@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 1800 1800">
+  <!-- Three film strips. A row of sprocket holes runs above and below each one. -->
+  <pattern id="holes" width="72" height="46" patternUnits="userSpaceOnUse">
+    <rect x="15" y="8" width="42" height="30" rx="7" fill="#efece4"/>
+  </pattern>
+  <rect width="1800" height="46" fill="url(#holes)" transform="translate(0 12)"/>
+  <rect width="1800" height="46" fill="url(#holes)" transform="translate(0 562)"/>
+  <rect width="1800" height="46" fill="url(#holes)" transform="translate(0 1112)"/>
+  <rect width="1800" height="46" fill="url(#holes)" transform="translate(0 1662)"/>
+  <text class="mono mid" x="900" y="1766" font-size="34" letter-spacing="10" fill="#e9a23b">CONTACT SHEET  /  ROLL 01  /  ISO 400</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "name": "Black",
+  "width": 1800,
+  "height": 600,
+  "background": { "type": "color", "color": "#111111" },
+  "grid": { "cols": 4, "rows": 1, "margin": [30, 30, 110, 30], "gap": 20 }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000" viewBox="0 0 600 1000">
+  <!-- White print borders around the two photos -->
+  <g fill="none" stroke="#fffdf8" stroke-width="28">
+    <rect x="46" y="46" width="508" height="368"/>
+    <rect x="46" y="466" width="508" height="368"/>
+  </g>
+  <use href="#tape" fill="#f6a5b8" transform="translate(300 40) rotate(-4)"/>
+  <use href="#tape" fill="#9fd3ee" transform="translate(300 460) rotate(3)"/>
+  <text class="hand mid" x="300" y="930" font-size="68" fill="#5a4632">good times</text>
+  <path d="M150 956 q25 -14 50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#5a4632" stroke-width="4" stroke-linecap="round"/>
+  <use href="#star" fill="#f2c14e" transform="translate(70 900) rotate(-15) scale(0.4)"/>
+  <use href="#heart" fill="#e5484d" transform="translate(530 906) rotate(12) scale(0.4)"/>
+</svg>

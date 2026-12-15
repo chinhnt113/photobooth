@@ -1,0 +1,9 @@
+{
+  "name": "Bows",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "gingham", "colors": ["#faf6ff", "#dcc8ff"], "size": 30 },
+  "grid": { "cols": 2, "rows": 4, "margin": [50, 50, 200, 50], "gap": 30 },
+  "radius": 30,
+  "overlay": "2x4-bows.svg"
+}

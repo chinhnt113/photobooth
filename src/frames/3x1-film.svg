@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600">
+  <pattern id="holes" width="72" height="46" patternUnits="userSpaceOnUse">
+    <rect x="15" y="8" width="42" height="30" rx="7" fill="#efece4"/>
+  </pattern>
+  <rect width="1800" height="46" fill="url(#holes)" transform="translate(0 4)"/>
+  <rect width="1800" height="46" fill="url(#holes)" transform="translate(0 550)"/>
+  <g class="mono" font-size="20" fill="#e9a23b">
+    <text x="48" y="70">1</text><text x="584" y="70" text-anchor="end">1A</text>
+    <text x="632" y="70">2</text><text x="1168" y="70" text-anchor="end">2A</text>
+    <text x="1216" y="70">3</text><text x="1752" y="70" text-anchor="end">3A</text>
+    <text x="900" y="544" text-anchor="middle" letter-spacing="6">SAFETY FILM 400</text>
+  </g>
+</svg>

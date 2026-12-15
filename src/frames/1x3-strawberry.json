@@ -1,0 +1,9 @@
+{
+  "name": "Strawberry milk",
+  "width": 600,
+  "height": 1800,
+  "background": { "type": "gingham", "colors": ["#fff8f5", "#ffb9c6"], "size": 30 },
+  "grid": { "cols": 1, "rows": 3, "margin": [30, 30, 162, 30], "gap": 24 },
+  "radius": 36,
+  "overlay": "1x3-strawberry.svg"
+}

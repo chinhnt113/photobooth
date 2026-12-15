@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1800" viewBox="0 0 1800 1800">
+  <!-- A sticker sits wherever four photos meet, on purpose. -->
+  <use href="#heart" fill="#ff7aa8" transform="translate(610 562) rotate(-8) scale(0.56)"/>
+  <use href="#star" fill="#7cc6f5" transform="translate(1190 560) rotate(12) scale(0.6)"/>
+  <use href="#flower" fill="#b79cff" transform="translate(610 1090) scale(0.6)"/>
+  <use href="#rainbow" transform="translate(1190 1092) scale(0.7)"/>
+  <use href="#rainbow" transform="translate(150 1704) scale(1.4)"/>
+  <use href="#flower" fill="#ffb3c7" transform="translate(330 1712) scale(0.9)"/>
+  <text class="round mid" x="900" y="1732" font-size="82" fill="#f08a5d">nine little moments</text>
+  <use href="#star" fill="#7cc6f5" transform="translate(1480 1702) rotate(12)"/>
+  <use href="#heart" fill="#ff7aa8" transform="translate(1650 1712) rotate(-10) scale(1.1)"/>
+</svg>

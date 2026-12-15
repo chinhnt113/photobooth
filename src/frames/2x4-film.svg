@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <!-- Two film strips side by side. The sprocket holes repeat every 72 px down and every 600 px across. -->
+  <pattern id="holes" width="600" height="72" patternUnits="userSpaceOnUse">
+    <rect x="17" y="18" width="30" height="42" rx="7" fill="#efece4"/><rect x="553" y="18" width="30" height="42" rx="7" fill="#efece4"/>
+  </pattern>
+  <rect width="1200" height="1800" fill="url(#holes)" mask="url(#windows)"/>
+  <g class="mono" font-size="20" fill="#e9a23b">
+    <text x="78" y="474">1</text><text x="522" y="474" text-anchor="end">1A</text><text x="678" y="474">5</text><text x="1122" y="474" text-anchor="end">5A</text>
+    <text x="78" y="906">2</text><text x="522" y="906" text-anchor="end">2A</text><text x="678" y="906">6</text><text x="1122" y="906" text-anchor="end">6A</text>
+    <text x="78" y="1338">3</text><text x="522" y="1338" text-anchor="end">3A</text><text x="678" y="1338">7</text><text x="1122" y="1338" text-anchor="end">7A</text>
+    <text x="78" y="1770">4</text><text x="522" y="1770" text-anchor="end">4A</text><text x="678" y="1770">8</text><text x="1122" y="1770" text-anchor="end">8A</text>
+    <text x="300" y="38" text-anchor="middle" letter-spacing="6">SAFETY FILM 400</text>
+    <text x="900" y="38" text-anchor="middle" letter-spacing="6">SAFETY FILM 400</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "Flower shop",
+  "width": 1800,
+  "height": 600,
+  "background": { "type": "gingham", "colors": ["#f5fff8", "#c5ebd1"], "size": 30 },
+  "grid": { "cols": 4, "rows": 1, "margin": [30, 30, 110, 30], "gap": 20 },
+  "radius": 30,
+  "overlay": "4x1-flowers.svg"
+}

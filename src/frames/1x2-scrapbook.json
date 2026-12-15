@@ -1,0 +1,8 @@
+{
+  "name": "Scrapbook",
+  "width": 600,
+  "height": 1000,
+  "background": { "type": "dots", "colors": ["#dcc8a6", "#d3bd98"], "size": 24 },
+  "grid": { "cols": 1, "rows": 2, "margin": [60, 60, 180, 60], "gap": 80 },
+  "overlay": "1x2-scrapbook.svg"
+}

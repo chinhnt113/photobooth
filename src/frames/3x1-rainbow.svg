@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600">
+  <use href="#rainbow" transform="translate(110 552)"/>
+  <use href="#rainbow" transform="translate(1690 552)"/>
+  <g fill="#cdeaff">
+    <use href="#cloud" transform="translate(300 548) scale(0.9)"/>
+    <use href="#cloud" transform="translate(1500 548) scale(0.9)"/>
+  </g>
+  <text class="round mid" x="900" y="566" font-size="54" fill="#f08a5d">over the rainbow</text>
+  <g fill="#ffd84d">
+    <use href="#sparkle" transform="translate(560 546) scale(0.3)"/>
+    <use href="#sparkle" transform="translate(1240 546) scale(0.3)"/>
+  </g>
+</svg>

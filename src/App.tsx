@@ -12,7 +12,7 @@ const TABS: Tab[] = ['shoot', 'pool', 'compose']
 
 export function App() {
   const [frames, setFrames] = useState<Frame[]>([])
-  const [frameId, setFrameId] = useState('strip4-white')
+  const [frameId, setFrameId] = useState('1x4-white')
   const [tab, setTab] = useState<Tab>('shoot')
   const [photos, setPhotos] = useState<Photo[]>([])
   // The photos picked for the frame, in slot order, each with its zoom and pan.

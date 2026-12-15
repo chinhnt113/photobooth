@@ -1,0 +1,8 @@
+{
+  "name": "Twin four cut",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "color", "color": "#111111" },
+  "grid": { "cols": 2, "rows": 4, "margin": [30, 30, 150, 30], "gap": [60, 20] },
+  "overlay": "2x4-four-cut.svg"
+}

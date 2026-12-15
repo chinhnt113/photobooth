@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <g fill="#1d1b18">
+    <g class="sans" font-size="22" letter-spacing="5">
+      <text x="60" y="48">VOL. 1</text>
+      <text x="600" y="48" text-anchor="middle">SPECIAL EDITION</text>
+      <text x="1140" y="48" text-anchor="end">FREE SMILES</text>
+    </g>
+    <rect x="60" y="64" width="1080" height="3"/>
+    <text class="serif mid" x="600" y="178" font-size="124" font-weight="700">The Daily Booth</text>
+    <rect x="60" y="204" width="1080" height="8"/>
+    <rect x="60" y="218" width="1080" height="2"/>
+    <text class="serif mid" x="600" y="290" font-size="62" font-weight="700" letter-spacing="2">EXTRA! BEST DAY EVER</text>
+    <text class="serif" x="60" y="1706" font-size="28" font-style="italic">Photographs by our booth correspondent</text>
+    <!-- Lines of body text, as grey bars -->
+    <g fill-opacity="0.32">
+      <rect x="60" y="1728" width="520" height="9"/><rect x="620" y="1728" width="520" height="9"/>
+      <rect x="60" y="1750" width="520" height="9"/><rect x="620" y="1750" width="520" height="9"/>
+      <rect x="60" y="1772" width="380" height="9"/><rect x="620" y="1772" width="440" height="9"/>
+    </g>
+  </g>
+</svg>

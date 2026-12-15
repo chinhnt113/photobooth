@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <g fill="#d9a877">
+    <use href="#bear" transform="translate(600 1694) scale(1.5)"/>
+    <!-- Two small bears peek out where four photos meet, on purpose. -->
+    <use href="#bear" transform="translate(600 552) scale(0.62)"/>
+    <use href="#bear" transform="translate(600 1072) scale(0.62)"/>
+  </g>
+  <g class="round mid" font-size="100" fill="#a8734a">
+    <text x="290" y="1728">bear</text>
+    <text x="910" y="1728">hugs</text>
+  </g>
+  <use href="#heart" fill="#ff9aa2" transform="translate(100 1640) rotate(-12) scale(0.4)"/>
+  <use href="#heart" fill="#ff9aa2" transform="translate(1100 1640) rotate(12) scale(0.4)"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "Daisy",
+  "width": 1200,
+  "height": 1800,
+  "background": { "type": "dots", "colors": ["#e2f5e5", "#cdecd3"], "size": 50 },
+  "grid": { "cols": 2, "rows": 2, "margin": [50, 50, 250, 50], "gap": 40 },
+  "radius": 60,
+  "overlay": "2x2-daisy.svg"
+}

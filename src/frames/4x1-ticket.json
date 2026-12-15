@@ -1,0 +1,8 @@
+{
+  "name": "Ticket",
+  "width": 1800,
+  "height": 600,
+  "background": { "type": "color", "color": "#f3d7a2" },
+  "grid": { "cols": 4, "rows": 1, "margin": [60, 160, 60, 160], "gap": 20 },
+  "overlay": "4x1-ticket.svg"
+}

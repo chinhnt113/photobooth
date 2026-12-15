@@ -1,0 +1,9 @@
+{
+  "name": "Rainbow",
+  "width": 1800,
+  "height": 600,
+  "background": { "type": "color", "color": "#fff8ee" },
+  "grid": { "cols": 3, "rows": 1, "margin": [30, 30, 110, 30], "gap": 24 },
+  "radius": 36,
+  "overlay": "3x1-rainbow.svg"
+}

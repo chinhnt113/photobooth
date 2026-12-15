@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1800" viewBox="0 0 600 1800">
+  <text class="script mid" x="300" y="1776" font-size="64" fill="#fff5d6">Merry Christmas</text>
+  <use href="#tree" fill="#3fa56c" transform="translate(150 1686) scale(0.62)"/>
+  <use href="#tree" fill="#3fa56c" transform="translate(450 1686) scale(0.62)"/>
+  <use href="#gift" fill="#e5484d" transform="translate(300 1690) scale(0.5)"/>
+  <g fill="#fff">
+    <use href="#snowflake" transform="translate(60 1684) scale(0.3)"/>
+    <use href="#snowflake" transform="translate(225 1680) scale(0.24)"/>
+    <use href="#snowflake" transform="translate(375 1680) scale(0.24)"/>
+    <use href="#snowflake" transform="translate(540 1684) scale(0.3)"/>
+    <!-- Two snowflakes sit on the corners between the photos on purpose. -->
+    <use href="#snowflake" transform="translate(40 562) scale(0.4)"/>
+    <use href="#snowflake" transform="translate(560 1106) scale(0.4)"/>
+  </g>
+</svg>
