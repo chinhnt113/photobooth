@@ -63,6 +63,19 @@ The stickers are drawn once in `src/frames/motifs.svg` and shared by the overlay
 
 Print size stays near 600 pixels per strip column: 600x1800 for vertical strips, 1200x1800 for two columns, 1800x1200 and 1800x1800 for three, 1800x600 for horizontal strips. No canvas is longer than 2400 pixels, which keeps the export inside the canvas limits of Safari on iPhone.
 
+## Surviving accidents
+
+Added on 2026-12-15, after the owner asked for the booth to withstand a lost connection, an accidental reload, and going back and returning to the site. Before this the pool lived only in memory, so any of those lost every photo.
+
+- Session restore. Each photo is written to IndexedDB when it enters the pool and deleted from it when the user deletes the photo. The rest of the session is stored too: the flips, the chosen frame, the photo in each slot with its zoom and position, the filter and the open screen. Opening the site again restores all of it with no prompt. Writes run in the background and never delay the next shot.
+- Start over. One control in the Pool screen deletes the stored photos and session from the device, after a confirmation. There is no "are you sure" prompt when leaving the page.
+- Back button. The browser history holds one entry per screen, so Back goes from Compose to Pool to Shoot and then leaves the site, and Forward works after it.
+- Offline. A hand-written service worker caches the site on the first visit. After that the site opens, shoots, composes and saves with no connection. The HTML is fetched from the network first, so a new deploy appears on the next online load.
+- Failure. When the browser refuses storage or the disk is full, the app keeps working in memory and tells the user once that the photos will not survive a reload. A shot is never dropped because a write failed.
+- Stored data carries a version. A record the code cannot read is dropped quietly, and a stored frame id that no longer exists falls back to the first frame.
+
+Limits, stated plainly: the first visit needs a connection. Safari can delete a site's stored data after about seven days without a visit or when the device is low on space, and other browsers can do the latter. A private window keeps nothing after it closes. The data lives in one browser on one device. This is crash recovery, not a photo album.
+
 ## Later, not in the first version
 
 - Stickers and text.
@@ -81,7 +94,7 @@ Print size stays near 600 pixels per strip column: 600x1800 for vertical strips,
 
 ## Constraints
 
-- The app is a static site with no backend. Photos never leave the device.
+- The app is a static site with no backend. Photos never leave the device. The copy that survives a reload is in the browser's own IndexedDB storage, never on a server.
 - Browsers only give camera access on HTTPS or on localhost, so using the app on a phone needs an HTTPS deployment.
 - The site is hosted on GitHub Pages, deployed by a GitHub Actions workflow on every push to `main`. A project site is served from the `/photobooth/` path, so the Vite `base` option must match it.
 - A single photo is limited by the camera, usually 720p to 1080p on a webcam.
