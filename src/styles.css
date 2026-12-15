@@ -21,6 +21,7 @@
   --on-accent: #ffffff;
   /* Pastels for decoration only. */
   --butter: #fff1c2;
+  --butter-edge: #f3dd96;
   --mint: #c9f0de;
   --lilac: #e2d4ff;
   --focus: var(--ink);
@@ -950,6 +951,84 @@ button.glass[aria-pressed='true'] {
   border-color: var(--accent);
 }
 
+/* Picked, but every copy is past the frame's slots. */
+.sheet li.spare {
+  background: var(--paper-raised);
+  border-color: var(--edge);
+  border-style: dashed;
+}
+
+/* The photo, with what sits on it once it is picked: its numbers at the top, its copy buttons at the bottom. */
+.sheet .photo {
+  position: relative;
+}
+
+/* Every place the photo holds in the pick list. */
+.places {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.places .badge {
+  position: static;
+}
+
+/* A place the frame has no slot for. */
+.badge.spare {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: none;
+  outline: 2px dashed var(--edge);
+  outline-offset: -2px;
+}
+
+/* "Use again" on a photo picked once; minus, the count and plus once there are copies. */
+.copies {
+  position: absolute;
+  right: var(--s2);
+  bottom: var(--s1);
+  max-width: calc(100% - 2 * var(--s2));
+  display: flex;
+  align-items: center;
+  background: var(--paper-raised);
+  border-radius: var(--r-control);
+  box-shadow: var(--shadow-small);
+  animation: pop 260ms var(--bounce);
+}
+
+.copies button {
+  min-width: 44px;
+  padding: 0;
+  gap: var(--s1);
+  border: 0;
+  background: transparent;
+  font-size: 0.8125rem;
+}
+
+/* The one with words on it: "Use again". */
+.copies button.worded {
+  padding: 0 var(--s3) 0 var(--s2);
+}
+
+.copies .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.times {
+  min-width: 1.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 .sheet .thumb {
   position: relative;
   aspect-ratio: 1;
@@ -1318,8 +1397,28 @@ button.glass[aria-pressed='true'] {
   justify-content: space-between;
   gap: var(--s2) var(--s3);
   background: var(--butter);
-  border: 2px solid #f3dd96;
+  border: 2px solid var(--butter-edge);
   border-radius: var(--r-card);
+}
+
+/* More picked than the frame holds: a note with the numbers, not an error. */
+.over {
+  margin: 0;
+  padding: var(--s2) var(--s3);
+  background: var(--butter);
+  border: 2px solid var(--butter-edge);
+  border-radius: var(--r-chip);
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+
+/* In the pool it is a line of its own above the status and the buttons. */
+.pool .actionbar {
+  flex-wrap: wrap;
+}
+
+.actionbar .over {
+  flex: 0 0 100%;
 }
 
 .callout span {
@@ -1351,6 +1450,52 @@ button.glass[aria-pressed='true'] {
 .tray li.active {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Another copy of the selected photo. */
+.tray li.twin {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
+.trays {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+/* Extras: picked, not in the frame. Paler, with a dashed edge and a light number. */
+.extras li {
+  border-style: dashed;
+  border-color: var(--edge);
+  box-shadow: none;
+}
+
+.extras img {
+  opacity: 0.55;
+}
+
+.extras .badge {
+  background: var(--paper-raised);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+/* What can be done with the selected tile. */
+.pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.pick-actions button {
+  padding: 0 var(--s3);
+  font-size: 0.875rem;
+}
+
+.pick-actions .icon {
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .tray li.dragging {

@@ -1,6 +1,7 @@
 // What may come back from a stored session. These checks are pure and know nothing about IndexedDB, so a test can feed them broken records.
 //
 // Stored data outlives the code that wrote it: frames get renamed, a newer build changes a shape, a write is cut short. Anything that does not read cleanly is dropped, never thrown, so a bad record can cost one photo but not the whole booth.
+import { PICK_LIMIT } from './pick-list.ts'
 import type { SlotContent } from './render-frame.ts'
 import { clampZoom, IDENTITY } from './slot-transform.ts'
 
@@ -13,6 +14,7 @@ export type Tab = (typeof TABS)[number]
 // A photo is stored as raw bytes, not as a Blob: older iOS Safari versions lose Blobs written to IndexedDB. Both are JPEG. The small thumbnail is stored too, so a restore shows the pool without decoding a single full-size photo.
 export type StoredPhoto = { id: string; seq: number; data: ArrayBuffer; thumb: ArrayBuffer; width: number; height: number }
 
+// `slots` is the pick list: it may name a photo more than once and may be longer than the frame has slots. The name is older than both and stays, so a session stored before they were allowed still loads.
 export type Session = { frameId: string; slots: SlotContent[]; filter: string; tab: Tab; flipped: string[] }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
@@ -36,15 +38,13 @@ export function readPhoto(raw: unknown): StoredPhoto | null {
 
 type Known = { frames: { id: string; slots: unknown[] }[]; photoIds: ReadonlySet<string>; filters: readonly string[] }
 
-/** A stored session checked against what exists now, or null when there is none to restore. A frame that no longer exists becomes the first frame; photos that are gone leave their slots. */
+/** A stored session checked against what exists now, or null when there is none to restore. A frame that no longer exists becomes the first frame; photos that are gone leave the pick list. Repeated photos and picks beyond the frame's slots are kept as they were. */
 export function readSession(raw: unknown, { frames, photoIds, filters }: Known): Session | null {
   if (!isObject(raw) || raw.v !== SESSION_VERSION) return null
   const frame = frames.find((f) => f.id === raw.frameId) ?? frames[0]
-  const seen = new Set<string>()
   const slots: SlotContent[] = []
   for (const slot of Array.isArray(raw.slots) ? raw.slots : []) {
-    if (!isObject(slot) || typeof slot.photoId !== 'string' || !photoIds.has(slot.photoId) || seen.has(slot.photoId)) continue
-    seen.add(slot.photoId)
+    if (!isObject(slot) || typeof slot.photoId !== 'string' || !photoIds.has(slot.photoId)) continue
     slots.push({
       photoId: slot.photoId,
       zoom: typeof slot.zoom === 'number' && Number.isFinite(slot.zoom) ? clampZoom(slot.zoom) : IDENTITY.zoom,
@@ -54,7 +54,7 @@ export function readSession(raw: unknown, { frames, photoIds, filters }: Known):
   }
   return {
     frameId: frame.id,
-    slots: slots.slice(0, frame.slots.length),
+    slots: slots.slice(0, PICK_LIMIT),
     filter: filters.includes(raw.filter as string) ? (raw.filter as string) : 'none',
     tab: TABS.includes(raw.tab as Tab) ? (raw.tab as Tab) : 'shoot',
     flipped: (Array.isArray(raw.flipped) ? raw.flipped : []).filter((id): id is string => typeof id === 'string' && photoIds.has(id)),

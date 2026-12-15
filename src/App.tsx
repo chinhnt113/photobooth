@@ -4,10 +4,10 @@ import { ComposeView } from './components/compose-view.tsx'
 import { PoolView } from './components/pool-view.tsx'
 import { loadFrames, type Frame } from './lib/frames.ts'
 import { mirroredBlob, POOL_LIMIT, type Photo } from './lib/photo-pool.ts'
+import { addPick, removeAllCopies, removeLastCopy, togglePhoto } from './lib/pick-list.ts'
 import type { FilterId, SlotContent } from './lib/render-frame.ts'
 import { TABS, type Tab } from './lib/session-restore.ts'
 import { clearStored, restore, saveSession, syncPhotos } from './lib/session-store.ts'
-import { IDENTITY } from './lib/slot-transform.ts'
 
 const FIRST_FRAME = '1x4-white'
 const isTab = (value: unknown): value is Tab => TABS.includes(value as Tab)
@@ -17,8 +17,8 @@ export function App() {
   const [frameId, setFrameId] = useState(FIRST_FRAME)
   const [tab, setTab] = useState<Tab>('shoot')
   const [photos, setPhotos] = useState<Photo[]>([])
-  // The photos picked for the frame, in slot order, each with its zoom and pan.
-  const [slots, setSlots] = useState<SlotContent[]>([])
+  // The pick list: the photos chosen for the frame, in order, each with its zoom and pan. A photo can be in it more than once, and it can be longer than the frame has slots; the frame shows the first ones.
+  const [picks, setPicks] = useState<SlotContent[]>([])
   const [filter, setFilter] = useState<FilterId>('none')
   // False when this device cannot keep the photos. `warned` hides the notice once it has been read.
   const [storageWorks, setStorageWorks] = useState(true)
@@ -32,7 +32,7 @@ export function App() {
       setPhotos(kept)
       if (session) {
         setFrameId(session.frameId)
-        setSlots(session.slots)
+        setPicks(session.slots)
         setFilter(session.filter as FilterId)
       }
       // The browser history holds one entry per screen up to the open one, so Back walks Compose, Pool, Shoot and only then leaves the site. A reload keeps those entries and their state. A fresh visit has none, so they are made here for the restored screen.
@@ -62,7 +62,7 @@ export function App() {
     if (!ready) return
     const save = () => {
       clearTimeout(timer)
-      saveSession({ frameId, slots, filter, tab, flipped: photos.filter((p) => p.flipped).map((p) => p.id) }).catch(storageFailed)
+      saveSession({ frameId, slots: picks, filter, tab, flipped: photos.filter((p) => p.flipped).map((p) => p.id) }).catch(storageFailed)
     }
     const timer = setTimeout(save, 300)
     const onHide = () => document.visibilityState === 'hidden' && save()
@@ -73,7 +73,7 @@ export function App() {
       document.removeEventListener('visibilitychange', onHide)
       removeEventListener('pagehide', save)
     }
-  }, [ready, frameId, slots, filter, tab, photos])
+  }, [ready, frameId, picks, filter, tab, photos])
 
   const frame = frames.find((f) => f.id === frameId) ?? frames[0]
   if (!frame) return null
@@ -99,7 +99,7 @@ export function App() {
     const photo = photos.find((p) => p.id === id)
     if (photo) URL.revokeObjectURL(photo.thumbUrl)
     setPhotos((pool) => pool.filter((p) => p.id !== id))
-    setSlots((all) => all.filter((s) => s.photoId !== id))
+    setPicks((all) => removeAllCopies(all, id))
   }
 
   const flipPhoto = (id: string) => {
@@ -109,21 +109,13 @@ export function App() {
     setPhotos((pool) => pool.map((p) => (p.id === id ? { ...p, flipped: !p.flipped } : p)))
   }
 
-  const togglePick = (id: string) =>
-    setSlots((all) => {
-      if (all.some((s) => s.photoId === id)) return all.filter((s) => s.photoId !== id)
-      return all.length < frame.slots.length ? [...all, { photoId: id, ...IDENTITY }] : all
-    })
-
-  const chooseFrame = (next: Frame) => {
-    setFrameId(next.id)
-    setSlots((all) => all.slice(0, next.slots.length))
-  }
+  // Changing the frame never changes the pick list. A frame with fewer slots leaves the later picks as extras, and one with more slots takes them in again.
+  const chooseFrame = (next: Frame) => setFrameId(next.id)
 
   const startOver = () => {
     photos.forEach((photo) => URL.revokeObjectURL(photo.thumbUrl))
     setPhotos([])
-    setSlots([])
+    setPicks([])
     setFilter('none')
     setFrameId(FIRST_FRAME)
     clearStored().catch(storageFailed)
@@ -173,9 +165,11 @@ export function App() {
             photos={photos}
             frames={frames}
             frame={frame}
-            slots={slots}
+            picks={picks}
             onFrame={chooseFrame}
-            onToggle={togglePick}
+            onToggle={(id) => setPicks((all) => togglePhoto(all, id))}
+            onAddCopy={(id) => setPicks((all) => addPick(all, id))}
+            onRemoveCopy={(id) => setPicks((all) => removeLastCopy(all, id))}
             onFlip={flipPhoto}
             onDelete={deletePhoto}
             onStartOver={startOver}
@@ -187,10 +181,10 @@ export function App() {
             photos={photos}
             frames={frames}
             frame={frame}
-            slots={slots}
+            picks={picks}
             filter={filter}
             onFrame={chooseFrame}
-            onSlots={setSlots}
+            onPicks={setPicks}
             onFilter={setFilter}
             onFlip={flipPhoto}
             onOpenPool={() => go('pool')}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type Dispatch, type PointerEvent, type SetStateAction } from 'react'
 import type { Frame } from '../lib/frames.ts'
 import { loadImage, photoFile, type Photo } from '../lib/photo-pool.ts'
+import { addPick, listNumbers, overPickWarning, PICK_LIMIT, positionsOf } from '../lib/pick-list.ts'
 import { exportFrame, FILTERS, renderFrame, type FilterId, type SlotContent } from '../lib/render-frame.ts'
 import { saveFiles } from '../lib/save-files.ts'
 import { clampZoom, IDENTITY, panBy } from '../lib/slot-transform.ts'
@@ -13,10 +14,11 @@ type Props = {
   photos: Photo[]
   frames: Frame[]
   frame: Frame
-  slots: SlotContent[]
+  /** The whole pick list. The frame shows the first picks, one per slot; the rest are extras. */
+  picks: SlotContent[]
   filter: FilterId
   onFrame: (frame: Frame) => void
-  onSlots: Dispatch<SetStateAction<SlotContent[]>>
+  onPicks: Dispatch<SetStateAction<SlotContent[]>>
   onFilter: (filter: FilterId) => void
   onFlip: (photoId: string) => void
   onOpenPool: () => void
@@ -25,10 +27,10 @@ type Props = {
 const NO_IMAGES: ReadonlyMap<string, HTMLImageElement> = new Map()
 const NO_FLIPS: ReadonlySet<string> = new Set()
 
-/** Decoded full-size images, kept only for the photos that sit in a slot. */
+/** Decoded full-size images, kept only for the photos that sit in a slot. A photo that sits in several slots is decoded once, and extras are not decoded at all. */
 function useSlotImages(photos: Photo[], slots: SlotContent[]) {
   const [images, setImages] = useState<ReadonlyMap<string, HTMLImageElement>>(NO_IMAGES)
-  const ids = slots.map((slot) => slot.photoId)
+  const ids = [...new Set(slots.map((slot) => slot.photoId))].sort()
   useEffect(() => {
     let cancelled = false
     Promise.all(
@@ -52,18 +54,22 @@ function FrameThumb({ frame }: { frame: Frame }) {
   return <canvas ref={ref} width={Math.round(frame.width * scale)} height={Math.round(frame.height * scale)} />
 }
 
-export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onSlots, onFilter, onFlip, onOpenPool }: Props) {
+export function ComposeView({ photos, frames, frame, picks, filter, onFrame, onPicks, onFilter, onFlip, onOpenPool }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const gesture = useRef({ slot: -1, pinchDistance: 0 })
   const [selected, setActive] = useState(0)
   const [, setCanvasWidth] = useState(0)
+  // The picks that are in the frame: the first ones, one per slot. Everything drawn or exported uses this list.
+  const slots = picks.slice(0, frame.slots.length)
   const images = useSlotImages(photos, slots)
-  // The slot the edit bar works on. A layout with fewer slots can leave the selection past the last photo.
-  const active = selected < slots.length ? selected : 0
+  // The pick the edit bar works on, a slot or an extra. Removing picks can leave the selection past the end of the list.
+  const active = selected < picks.length ? selected : 0
+  const activeInFrame = active < frame.slots.length
   const flipped = new Set(photos.filter((p) => p.flipped).map((p) => p.id))
 
-  const missing = frame.slots.length - slots.length
+  const missing = Math.max(0, frame.slots.length - picks.length)
+  const over = overPickWarning(picks.length, frame.slots.length)
   const complete = missing === 0 && slots.every((slot) => images.has(slot.photoId))
 
   // Redraw after every render. The preview uses the same routine as the export, at screen scale.
@@ -89,14 +95,15 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
     return frame.slots.findIndex((s) => x >= s.x && x <= s.x + s.w && y >= s.y && y <= s.y + s.h)
   }
 
-  // Both edits use functional updates, so no pointer event is lost between two renders.
-  const zoomBy = (index: number, ratio: number) =>
-    onSlots((all) => all.map((s, i) => (i === index ? { ...s, zoom: clampZoom(s.zoom * ratio) } : s)))
+  // Both edits use functional updates, so no pointer event is lost between two renders. They change one pick by its place in the list, so two copies of a photo zoom and move apart. An extra has no slot to zoom or move in.
+  const zoomBy = (index: number, ratio: number) => {
+    if (index < frame.slots.length) onPicks((all) => all.map((s, i) => (i === index ? { ...s, zoom: clampZoom(s.zoom * ratio) } : s)))
+  }
 
   const pan = (index: number, fx: number, fy: number) => {
     const image = images.get(slots[index]?.photoId)
-    const { w, h } = frame.slots[index]
-    if (image) onSlots((all) => all.map((s, i) => (i === index ? { ...s, ...panBy(s, fx, fy, image.naturalWidth, image.naturalHeight, w, h, flipped.has(s.photoId)) } : s)))
+    const slot = frame.slots[index]
+    if (image && slot) onPicks((all) => all.map((s, i) => (i === index ? { ...s, ...panBy(s, fx, fy, image.naturalWidth, image.naturalHeight, slot.w, slot.h, flipped.has(s.photoId)) } : s)))
   }
 
   // The gesture handlers sit on the band around the frame, not on the canvas. A strip is about 160 px wide on a phone, so a second finger often lands beside it and still has to count for a pinch.
@@ -109,8 +116,8 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
       gesture.current.slot = hit
       if (hit >= 0) setActive(hit)
     } else if (gesture.current.slot < 0) {
-      // The first finger missed the photos: pinch the one under the second finger, else the selected one.
-      gesture.current.slot = hit >= 0 ? hit : active
+      // The first finger missed the photos: pinch the one under the second finger, else the selected one, unless that is an extra.
+      gesture.current.slot = hit >= 0 ? hit : activeInFrame ? active : -1
       if (hit >= 0) setActive(hit)
     }
   }
@@ -157,11 +164,22 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
     const blob = await exportFrame(frame, slots, images, flipped, filter)
     await saveFiles([new File([blob], `photobooth-${frame.id}-${Date.now()}.png`, { type: 'image/png' })])
   }
-  const savePhotos = async () => saveFiles(await Promise.all(slots.map((slot, i) => photoFile(photos.find((p) => p.id === slot.photoId)!, i))))
+  // The photos in the frame, each saved once however many slots it fills.
+  const savePhotos = async () => saveFiles(await Promise.all([...new Set(slots.map((slot) => slot.photoId))].map((id, i) => photoFile(photos.find((p) => p.id === id)!, i))))
 
   const activeSlot = frame.slots[Math.min(active, frame.slots.length - 1)]
-  const activeContent = slots[active]
+  const activeContent = picks[active]
   const activePhoto = activeContent && photos.find((p) => p.id === activeContent.photoId)
+  // The slots that show the same photo as the selected pick, counted from 1.
+  const twins = activeContent ? positionsOf(slots, activeContent.photoId).filter((place) => place !== active).map((place) => place + 1) : []
+
+  const addCopyOfActive = () => {
+    if (!activeContent) return
+    onPicks((all) => addPick(all, activeContent.photoId))
+    // The copy lands at the end of the list. Selecting it shows where it went.
+    setActive(picks.length)
+  }
+  const removeActive = () => onPicks((all) => all.filter((_, index) => index !== active))
   const percent = (value: number, total: number) => `${(value / total) * 100}%`
 
   return (
@@ -171,7 +189,7 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
           <div className="stage-fit" style={{ '--ratio': frame.width / frame.height } as CSSProperties}>
             <div className="stage">
               <canvas ref={canvasRef} aria-label="Frame preview. Tap a photo to select it, drag to move it, pinch or scroll to zoom." />
-              {activeContent && (
+              {activeContent && activeInFrame && (
                 <div
                   className="active-slot"
                   style={{
@@ -190,9 +208,11 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
           index={active}
           photo={activePhoto}
           content={activeContent}
+          inFrame={activeInFrame}
+          twins={twins}
           onZoomBy={(ratio) => zoomBy(active, ratio)}
           onFlip={() => activePhoto && onFlip(activePhoto.id)}
-          onReset={() => onSlots((all) => all.map((s, i) => (i === active ? { ...s, ...IDENTITY } : s)))}
+          onReset={() => onPicks((all) => all.map((s, i) => (i === active ? { ...s, ...IDENTITY } : s)))}
         />
       </div>
 
@@ -209,8 +229,33 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
 
           <div className="group">
             <h2>Photos</h2>
-            <SlotTray photos={photos} slotCount={frame.slots.length} slots={slots} active={active} onActive={setActive} onSlots={onSlots} />
-            <p className="hint">Tap a photo here or on the frame to edit it. Drag one thumbnail onto another to swap them.</p>
+            {/* More picked than the frame holds is a choice, not a mistake: it says what is used and leaves Save alone. */}
+            {over && (
+              <p className="over" role="status">
+                {over}
+              </p>
+            )}
+            <SlotTray photos={photos} slotCount={frame.slots.length} picks={picks} active={active} onActive={setActive} onPicks={onPicks} />
+            {/* Both buttons act on the selected tile, one copy at a time. */}
+            <div className="pick-actions">
+              <button disabled={!activeContent || picks.length >= PICK_LIMIT} aria-label={`Use the photo of number ${active + 1} again`} onClick={addCopyOfActive}>
+                <Icon name="plus" />
+                Use again
+              </button>
+              <button disabled={!activeContent} aria-label={`Remove number ${active + 1} from the picks`} onClick={removeActive}>
+                <Icon name="close" />
+                Remove
+              </button>
+            </div>
+            {twins.length > 0 && (
+              <p className="hint">
+                The same photo is in {twins.length === 1 ? 'slot' : 'slots'} {listNumbers(twins)}. Each copy has its own zoom and position. Flip turns all of them.
+              </p>
+            )}
+            <p className="hint">
+              Tap a photo here or on the frame to edit it. Drag one thumbnail onto another to swap them.
+              {picks.length >= PICK_LIMIT && ` ${PICK_LIMIT} picks is the most.`}
+            </p>
           </div>
 
           <div className="group">

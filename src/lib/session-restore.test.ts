@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { PICK_LIMIT } from './pick-list.ts'
 import { readPhoto, readSession, SESSION_VERSION } from './session-restore.ts'
 
 const jpeg = (size = 8) => {
@@ -37,14 +38,28 @@ test('no session, or one from another version, restores nothing', () => {
   for (const raw of [undefined, null, 'text', {}, { ...session, v: SESSION_VERSION + 1 }]) assert.equal(readSession(raw, known), null)
 })
 
-test('a frame that no longer exists falls back to the first frame and keeps only the photos that fit it', () => {
+test('a frame that no longer exists falls back to the first frame, and the picks it has no slot for stay as extras', () => {
   const restored = readSession({ ...session, frameId: 'strip4-white', slots: [{ photoId: 'a' }, { photoId: 'b' }] }, known)!
   assert.equal(restored.frameId, '1x1-first')
-  assert.deepEqual(restored.slots, [{ photoId: 'a', zoom: 1, cx: 0.5, cy: 0.5 }])
+  assert.deepEqual(restored.slots.map((slot) => slot.photoId), ['a', 'b'])
 })
 
-test('slots lose deleted photos, repeats and broken numbers, and the rest keep their order', () => {
-  const slots = [{ photoId: 'gone' }, { photoId: 'b', zoom: 99, cx: 'left', cy: 2 }, { photoId: 'b' }, null, { photoId: 'c', zoom: 1.5, cx: 0, cy: 1 }]
+test('a photo picked more than once comes back in every place, each copy with its own zoom', () => {
+  const slots = [{ photoId: 'a', zoom: 3, cx: 0.2, cy: 0.5 }, { photoId: 'b', zoom: 1, cx: 0.5, cy: 0.5 }, { photoId: 'a', zoom: 1, cx: 0.5, cy: 0.5 }]
+  assert.deepEqual(readSession({ ...session, slots }, known)!.slots, slots)
+})
+
+test('more picks than the frame has slots come back in order, up to the limit of the list', () => {
+  const ids = ['a', 'b', 'c', 'a', 'b', 'c']
+  const restored = readSession({ ...session, slots: ids.map((photoId) => ({ photoId })) }, known)!
+  assert.equal(restored.frameId, '2x2-daisy')
+  assert.deepEqual(restored.slots.map((slot) => slot.photoId), ids)
+  const tooMany = Array.from({ length: PICK_LIMIT + 5 }, () => ({ photoId: 'a' }))
+  assert.equal(readSession({ ...session, slots: tooMany }, known)!.slots.length, PICK_LIMIT)
+})
+
+test('slots lose deleted photos and broken numbers, and the rest keep their order', () => {
+  const slots = [{ photoId: 'gone' }, { photoId: 'b', zoom: 99, cx: 'left', cy: 2 }, null, { photoId: 'c', zoom: 1.5, cx: 0, cy: 1 }]
   assert.deepEqual(readSession({ ...session, slots, flipped: ['gone', 'c', 3] }, known), {
     frameId: '2x2-daisy',
     slots: [
