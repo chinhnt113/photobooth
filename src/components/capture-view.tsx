@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
 import { makePhoto, photosFromFiles, POOL_LIMIT, type Photo } from '../lib/photo-pool.ts'
+import { Icon } from './icons.tsx'
 
 type Mode = 'manual' | 'countdown' | 'burst'
 const MODES: { id: Mode; label: string }[] = [
@@ -27,6 +28,8 @@ export function CaptureView({ photos, onPhotos, onOpenPool }: Props) {
   const [cameraFailed, setCameraFailed] = useState(false)
   const [notice, setNotice] = useState('')
   const [flash, setFlash] = useState(0)
+  // Width over height of the camera picture, so the viewfinder hugs it. Unknown until the first frame arrives.
+  const [ratio, setRatio] = useState<number | null>(null)
   const full = photos.length >= POOL_LIMIT
 
   // Start the camera, and release it when the view closes or the camera is switched.
@@ -51,6 +54,14 @@ export function CaptureView({ photos, onPhotos, onOpenPool }: Props) {
       stream?.getTracks().forEach((track) => track.stop())
     }
   }, [facing])
+
+  // `resize` fires on the first frame and again when the phone is rotated.
+  useEffect(() => {
+    const video = videoRef.current!
+    const measure = () => video.videoWidth > 0 && setRatio(video.videoWidth / video.videoHeight)
+    video.addEventListener('resize', measure)
+    return () => video.removeEventListener('resize', measure)
+  }, [])
 
   const shoot = async () => {
     const video = videoRef.current
@@ -108,18 +119,49 @@ export function CaptureView({ photos, onPhotos, onOpenPool }: Props) {
 
   return (
     <section className="capture">
-      <div className="viewfinder">
-        <video ref={videoRef} autoPlay playsInline muted style={{ transform: mirror ? 'scaleX(-1)' : undefined }} />
-        {cameraFailed && (
-          <p className="camera-error" role="alert">
-            The camera could not start. Open this link in Safari or Chrome and allow camera access. You can still upload photos below.
-          </p>
-        )}
-        {left !== null && left > 0 && <div className="countdown">{left}</div>}
-        {flash > 0 && <div key={flash} className="flash" />}
+      <div className="viewfinder-wrap">
+        <div className={ratio && !cameraFailed ? 'viewfinder-fit sized' : 'viewfinder-fit'} style={ratio ? ({ '--ratio': ratio } as CSSProperties) : undefined}>
+          <div className="viewfinder">
+            <video ref={videoRef} autoPlay playsInline muted style={{ transform: mirror ? 'scaleX(-1)' : undefined }} />
+            {cameraFailed && (
+              <p className="camera-error" role="alert">
+                The camera could not start. Open this link in Safari or Chrome and allow camera access. You can still upload photos below.
+              </p>
+            )}
+            {left !== null && left > 0 && (
+              <div key={left} className="countdown">
+                {left}
+              </div>
+            )}
+            {flash > 0 && <div key={flash} className="flash" />}
+            {mode !== 'manual' && (
+              <label className="timer">
+                {mode === 'burst' ? 'Every' : 'After'}
+                <select value={seconds} disabled={running} onChange={(e) => setSeconds(Number(e.target.value))}>
+                  {SECONDS.map((s) => (
+                    <option key={s} value={s}>
+                      {s} s
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <div className="viewfinder-tools">
+              <button className="glass" onClick={() => setMirror(!mirror)} aria-pressed={mirror} disabled={cameraFailed} aria-label="Mirror" title="Mirror">
+                <Icon name="mirror" />
+              </button>
+              <button className="glass" onClick={switchCamera} disabled={running} aria-label="Flip camera" title="Flip camera">
+                <Icon name="flip" />
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="row">
+      {full && <p className="hint">The pool is full. Delete photos in the pool to shoot more.</p>}
+      {notice && <p className="hint">{notice}</p>}
+
+      <div className="mode-row">
         <div className="segmented" role="group" aria-label="Capture mode">
           {MODES.map((m) => (
             <button key={m.id} aria-pressed={mode === m.id} disabled={running} onClick={() => setMode(m.id)}>
@@ -127,54 +169,30 @@ export function CaptureView({ photos, onPhotos, onOpenPool }: Props) {
             </button>
           ))}
         </div>
-        {mode !== 'manual' && (
-          <label className="inline">
-            {mode === 'burst' ? 'Every' : 'After'}
-            <select value={seconds} disabled={running} onChange={(e) => setSeconds(Number(e.target.value))}>
-              {SECONDS.map((s) => (
-                <option key={s} value={s}>
-                  {s} s
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
       </div>
 
-      <div className="row shutter-row">
-        <button onClick={() => setMirror(!mirror)} aria-pressed={mirror} disabled={cameraFailed}>
-          Mirror
+      <div className="shutter-row">
+        <button className="roll" onClick={onOpenPool} aria-label={`Open pool, ${photos.length} of ${POOL_LIMIT} photos`}>
+          <span className="stack">
+            {photos.slice(-3).map((photo) => (
+              <img key={photo.id} src={photo.thumbUrl} alt="" />
+            ))}
+          </span>
+          <span className="caption">
+            {photos.length}/{POOL_LIMIT}
+          </span>
         </button>
         <button className="shutter" onClick={pressShutter} disabled={cameraFailed || (full && !running)} aria-label={shutterLabel} title={shutterLabel}>
           <span className={running ? 'stop' : undefined} />
         </button>
-        <button onClick={switchCamera} disabled={running}>
-          Flip camera
-        </button>
-      </div>
-
-      <div className="row">
-        <label className="button">
-          Upload photos
-          <input type="file" accept="image/*" multiple hidden disabled={full} onChange={upload} />
+        <label className="roll upload">
+          <span className="stack">
+            <Icon name="upload" />
+          </span>
+          <span className="caption">Upload</span>
+          <input className="sr" type="file" accept="image/*" multiple disabled={full} onChange={upload} />
         </label>
-        <button onClick={onOpenPool}>
-          Pool {photos.length}/{POOL_LIMIT}
-        </button>
       </div>
-      {full && <p className="hint">The pool is full. Delete photos in the pool to shoot more.</p>}
-      {notice && <p className="hint">{notice}</p>}
-
-      {photos.length > 0 && (
-        <div className="recent" aria-label="Latest photos">
-          {photos
-            .slice(-8)
-            .reverse()
-            .map((photo) => (
-              <img key={photo.id} src={photo.thumbUrl} alt="" />
-            ))}
-        </div>
-      )}
     </section>
   )
 }

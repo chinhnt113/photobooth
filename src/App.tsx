@@ -52,20 +52,31 @@ export function App() {
     setSlots((all) => all.slice(0, next.slots.length))
   }
 
-  const labels: Record<Tab, string> = {
-    shoot: 'Shoot',
-    pool: `Pool ${photos.length}/${POOL_LIMIT}`,
-    compose: 'Compose',
-  }
+  const labels: Record<Tab, string> = { shoot: 'Shoot', pool: 'Pool', compose: 'Compose' }
 
   return (
     <>
       <header className="top">
-        <h1>Photobooth</h1>
-        <nav>
-          {TABS.map((t) => (
-            <button key={t} className="tab" aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>
+        <div className="brand">
+          <svg className="mark" viewBox="0 0 24 24" aria-hidden="true">
+            <g transform="rotate(8 12 12)">
+              <rect x="7" y="1.5" width="10" height="21" rx="1.2" />
+              <path d="M9 3.5h6v4.5H9zM9 9.75h6v4.5H9zM9 16h6v4.5H9z" />
+            </g>
+          </svg>
+          <h1>Photobooth</h1>
+        </div>
+        <nav className="steps" aria-label="Steps">
+          {TABS.map((t, index) => (
+            <button key={t} aria-current={tab === t ? 'step' : undefined} onClick={() => setTab(t)}>
+              <span className="step-n">{index + 1}</span>
               {labels[t]}
+              {t === 'pool' && photos.length > 0 && (
+                <span className="count">
+                  {photos.length}
+                  <span className="sr"> of {POOL_LIMIT} photos</span>
+                </span>
+              )}
             </button>
           ))}
         </nav>

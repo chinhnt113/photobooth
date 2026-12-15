@@ -2,6 +2,7 @@ import type { Frame } from '../lib/frames.ts'
 import { photoFile, type Photo } from '../lib/photo-pool.ts'
 import type { SlotContent } from '../lib/render-frame.ts'
 import { saveFiles } from '../lib/save-files.ts'
+import { Icon } from './icons.tsx'
 import { LayoutPicker } from './layout-picker.tsx'
 
 type Props = {
@@ -22,25 +23,13 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onDe
 
   return (
     <section className="pool">
-      <div className="row">
+      <div className="pool-head">
+        <h2 className="title">{needed === 1 ? 'Pick 1 photo' : `Pick ${needed} photos`}</h2>
         <LayoutPicker frames={frames} frame={frame} onFrame={onFrame} />
       </div>
-      <div className="row">
-        <p className="status">
-          {ready
-            ? `${needed} of ${needed} picked. Tap a photo to unpick it.`
-            : `Pick ${needed - picked.length} more: ${picked.length} of ${needed} picked.`}
-        </p>
-        <button disabled={picked.length === 0} onClick={() => saveFiles(picked.map(photoFile))}>
-          Save picked photos
-        </button>
-        <button className="primary" disabled={!ready} onClick={onCompose}>
-          Compose
-        </button>
-      </div>
 
-      {photos.length === 0 && <p className="hint">The pool is empty. Shoot or upload photos first.</p>}
-      <ul className="grid">
+      {photos.length === 0 && <p className="empty">The pool is empty. Shoot or upload photos first.</p>}
+      <ul className="sheet">
         {photos.map((photo, index) => {
           const order = slots.findIndex((slot) => slot.photoId === photo.id)
           return (
@@ -55,16 +44,43 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onDe
                 <img src={photo.thumbUrl} alt="" />
                 {order >= 0 && <span className="badge">{order + 1}</span>}
               </button>
-              <button className="corner save" aria-label={`Save photo ${index + 1}`} title="Save" onClick={() => saveFiles([photoFile(photo, index)])}>
-                ↓
-              </button>
-              <button className="corner delete" aria-label={`Delete photo ${index + 1}`} title="Delete" onClick={() => onDelete(photo.id)}>
-                ×
-              </button>
+              <div className="rebate">
+                <span className="frame-no" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <button aria-label={`Save photo ${index + 1}`} title="Save" onClick={() => saveFiles([photoFile(photo, index)])}>
+                  <Icon name="download" />
+                </button>
+                <button aria-label={`Delete photo ${index + 1}`} title="Delete" onClick={() => onDelete(photo.id)}>
+                  <Icon name="close" />
+                </button>
+              </div>
             </li>
           )
         })}
       </ul>
+
+      <div className="actionbar">
+        <div className="pips" aria-hidden="true">
+          {frame.slots.map((_, index) => (
+            <i key={index} className={index < picked.length ? 'on' : undefined} />
+          ))}
+        </div>
+        <p className="status" role="status">
+          <strong>
+            {picked.length} of {needed} picked
+          </strong>
+          <span>{ready ? 'Tap a photo to unpick it.' : `Pick ${needed - picked.length} more.`}</span>
+        </p>
+        <button disabled={picked.length === 0} aria-label="Save picked photos" title="Save picked photos" onClick={() => saveFiles(picked.map(photoFile))}>
+          <Icon name="download" />
+          <span className="wide">Save picked</span>
+        </button>
+        <button className="primary" disabled={!ready} onClick={onCompose}>
+          Compose
+          <Icon name="arrow" />
+        </button>
+      </div>
     </section>
   )
 }

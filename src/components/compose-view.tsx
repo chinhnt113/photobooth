@@ -4,6 +4,7 @@ import { loadImage, photoFile, type Photo } from '../lib/photo-pool.ts'
 import { exportFrame, FILTERS, renderFrame, type FilterId, type SlotContent } from '../lib/render-frame.ts'
 import { saveFiles } from '../lib/save-files.ts'
 import { clampZoom, MAX_ZOOM, MIN_ZOOM, panBy } from '../lib/slot-transform.ts'
+import { Icon } from './icons.tsx'
 import { LayoutPicker } from './layout-picker.tsx'
 import { SlotTray } from './slot-tray.tsx'
 
@@ -173,58 +174,73 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
         )}
       </div>
 
-      <div className="controls">
-        {missing > 0 && (
-          <p className="hint">
-            This frame needs {frame.slots.length} photos. Pick {missing} more in the pool. <button onClick={onOpenPool}>Open pool</button>
-          </p>
-        )}
+      <div className="side">
+        <div className="controls">
+          {missing > 0 && (
+            <p className="callout">
+              <span>
+                This frame needs {frame.slots.length} photos. Pick {missing} more in the pool.
+              </span>
+              <button onClick={onOpenPool}>Open pool</button>
+            </p>
+          )}
 
-        <SlotTray photos={photos} slotCount={frame.slots.length} slots={slots} active={active} onActive={setActive} onSlots={onSlots} />
+          <div className="group">
+            <h2>Photos</h2>
+            <SlotTray photos={photos} slotCount={frame.slots.length} slots={slots} active={active} onActive={setActive} onSlots={onSlots} />
+            <label className="zoom">
+              Zoom of photo {active + 1}
+              <input
+                type="range"
+                min={MIN_ZOOM}
+                max={MAX_ZOOM}
+                step={0.01}
+                disabled={!activeContent}
+                value={activeContent?.zoom ?? 1}
+                onChange={(e) => zoomBy(active, Number(e.target.value) / (activeContent?.zoom ?? 1))}
+              />
+            </label>
+            <p className="hint">Drag a photo on the frame to move it, pinch or scroll to zoom. Drag one thumbnail onto another to swap them.</p>
+          </div>
 
-        <label className="zoom">
-          Zoom of photo {active + 1}
-          <input
-            type="range"
-            min={MIN_ZOOM}
-            max={MAX_ZOOM}
-            step={0.01}
-            disabled={!activeContent}
-            value={activeContent?.zoom ?? 1}
-            onChange={(e) => zoomBy(active, Number(e.target.value) / (activeContent?.zoom ?? 1))}
-          />
-        </label>
+          <div className="group">
+            <h2>Layout</h2>
+            <LayoutPicker frames={frames} frame={frame} onFrame={onFrame} />
+          </div>
 
-        <h2>Layout</h2>
-        <LayoutPicker frames={frames} frame={frame} onFrame={onFrame} />
+          <div className="group">
+            <h2>Frame</h2>
+            <div className="frame-list">
+              {frames
+                .filter((f) => f.layout === frame.layout)
+                .map((f) => (
+                  <button key={f.id} aria-pressed={f.id === frame.id} onClick={() => onFrame(f)}>
+                    <FrameThumb frame={f} />
+                    {f.name}
+                  </button>
+                ))}
+            </div>
+          </div>
 
-        <h2>Frame</h2>
-        <div className="frame-list">
-          {frames
-            .filter((f) => f.layout === frame.layout)
-            .map((f) => (
-              <button key={f.id} aria-pressed={f.id === frame.id} onClick={() => onFrame(f)}>
-                <FrameThumb frame={f} />
-                {f.name}
-              </button>
-            ))}
+          <div className="group">
+            <h2>Filter</h2>
+            <div className="segmented" role="group" aria-label="Filter">
+              {(Object.keys(FILTERS) as FilterId[]).map((id) => (
+                <button key={id} aria-pressed={filter === id} onClick={() => onFilter(id)}>
+                  {FILTERS[id].label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <h2>Filter</h2>
-        <div className="segmented" role="group" aria-label="Filter">
-          {(Object.keys(FILTERS) as FilterId[]).map((id) => (
-            <button key={id} aria-pressed={filter === id} onClick={() => onFilter(id)}>
-              {FILTERS[id].label}
-            </button>
-          ))}
-        </div>
-
-        <div className="row save-row">
+        <div className="actionbar">
+          <button disabled={slots.length === 0} onClick={savePhotos}>
+            <Icon name="download" />
+            Save photos
+          </button>
           <button className="primary" disabled={!complete} onClick={saveFrame}>
             Save frame as PNG
-          </button>
-          <button disabled={slots.length === 0} onClick={savePhotos}>
-            Save picked photos
           </button>
         </div>
       </div>
