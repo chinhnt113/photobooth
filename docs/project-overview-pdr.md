@@ -28,7 +28,7 @@ The free web photobooths found in the scan (BeautyPlus, Floot, Airbrush, Photobo
 
 ### Compose
 
-- Choose a layout: vertical strips of 3 and 4 slots and a 2x2 grid at minimum.
+- Choose a layout, named columns x rows: 1x1, 1x2, 1x3, 1x4, 2x2, 2x3, 2x4, 3x2, 3x3, and the horizontal strips 3x1 and 4x1. The picker is a row of chips, each with a small drawing of the slots, that scrolls sideways on a phone so no layout is hidden.
 - Select exactly as many photos as the layout has slots. Drag to reorder photos between slots.
 - Zoom and pan each photo inside its slot: pinch and drag on touch screens, mouse wheel and drag on desktop.
 - An edit bar for the selected photo sits directly under the frame, in view on a phone without scrolling. It names the photo it edits and holds zoom out, a zoom slider, zoom in, flip, and a reset that returns zoom and position to the default. Tapping a photo on the frame or in the tray selects it.
@@ -50,7 +50,18 @@ No designer draws frames for this project, and the owner has no fixed idea of wh
 
 Copying means copying a style, not downloading someone else's image files. The site on GitHub Pages is public, so the repo must not contain artwork taken from other products. The owner can still drop a PNG into the frames folder for private local use.
 
-A frame is data, not code: a JSON file with the canvas size and the rectangle of each slot, plus one overlay PNG with transparent windows. Adding a frame means adding those two files to the repo. Plain-colour and patterned frames can be drawn by code with no PNG at all.
+A frame is data, not code: a JSON file with the canvas size, the grid of slots or the rectangle of each slot, a background drawn by code, an optional corner radius for the photos, and an optional overlay SVG or PNG drawn on top. Adding a frame means adding those files to the repo. Plain-colour and patterned frames need no overlay at all.
+
+On 2026-12-15 the owner asked for many more frames in every genre, with a lean towards cute. The set grew from 10 to 45, at least three per layout:
+
+- Plain: white, black and cream.
+- Pastel and cute: hearts, bows, clouds, stars, flowers, daisies, strawberries, bears, rainbows, on gingham, polka dots and soft gradients.
+- Styles: Korean four cut, film strip and contact sheet, Y2K, retro 70s, newspaper, magazine cover, scrapbook with tape, ticket, postcard.
+- Occasions: birthday, graduation, summer, Halloween, Christmas, Lunar New Year.
+
+The stickers are drawn once in `src/frames/motifs.svg` and shared by the overlays. Every drawing is original: no characters, logos or brand marks from other products, and no downloaded image files. Text inside an overlay uses system fonts, because an SVG drawn onto a canvas cannot load web fonts, so a caption can look slightly different from one device to the next.
+
+Print size stays near 600 pixels per strip column: 600x1800 for vertical strips, 1200x1800 for two columns, 1800x1200 and 1800x1800 for three, 1800x600 for horizontal strips. No canvas is longer than 2400 pixels, which keeps the export inside the canvas limits of Safari on iPhone.
 
 ## Later, not in the first version
 
