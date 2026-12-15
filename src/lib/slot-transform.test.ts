@@ -65,3 +65,15 @@ test('a portrait photo in a landscape slot is cropped top and bottom', () => {
   near(c.x, 0)
   near(c.y, (1920 - c.h) / 2)
 })
+
+test('a drag moves a flipped photo with the finger, the same as an unflipped one', () => {
+  const t = { zoom: 2, cx: 0.4, cy: 0.5 }
+  // Where a point of the photo shows in the slot, as a fraction of the slot width. A flipped photo is drawn mirrored.
+  const onScreen = (px: number, c: { x: number; w: number }, flipped: boolean) => (flipped ? 1 - (px - c.x) / c.w : (px - c.x) / c.w)
+  const before = sourceCrop(IW, IH, SW, SH, t)
+  for (const flipped of [false, true]) {
+    const after = sourceCrop(IW, IH, SW, SH, panBy(t, 0.25, 0, IW, IH, SW, SH, flipped))
+    near(onScreen(700, after, flipped) - onScreen(700, before, flipped), 0.25)
+    near(after.w, before.w)
+  }
+})

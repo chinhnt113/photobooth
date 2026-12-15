@@ -1,6 +1,6 @@
 // Zoom and pan of one photo inside one slot.
 //
-// A transform is resolution independent: `zoom` is a multiple of the "cover" fit, and `cx`/`cy` are the centre of the visible area as a fraction of the photo. The preview and the print-size export both call `sourceCrop` with the same transform, which is why the saved PNG matches the screen.
+// A transform is resolution independent and is stored in the photo's own coordinates, flipped or not: `zoom` is a multiple of the "cover" fit, and `cx`/`cy` are the centre of the visible area as a fraction of the photo. The preview and the print-size export both call `sourceCrop` with the same transform, which is why the saved PNG matches the screen.
 
 export type SlotTransform = { zoom: number; cx: number; cy: number }
 export type Rect = { x: number; y: number; w: number; h: number }
@@ -26,11 +26,11 @@ export function sourceCrop(iw: number, ih: number, sw: number, sh: number, t: Sl
   }
 }
 
-/** Drag the photo by a fraction of the slot size: `fx = 1` moves it one slot width to the right. */
-export function panBy(t: SlotTransform, fx: number, fy: number, iw: number, ih: number, sw: number, sh: number): SlotTransform {
+/** Drag the photo by a fraction of the slot size: `fx = 1` moves it one slot width to the right. A flipped photo is drawn mirrored, so the same drag moves the crop the other way across the stored picture. */
+export function panBy(t: SlotTransform, fx: number, fy: number, iw: number, ih: number, sw: number, sh: number, flipped = false): SlotTransform {
   // Start from the clamped crop so a drag away from an edge responds at once.
   const c = sourceCrop(iw, ih, sw, sh, t)
-  const x = clamp(c.x - fx * c.w, 0, iw - c.w)
+  const x = clamp(c.x - (flipped ? -fx : fx) * c.w, 0, iw - c.w)
   const y = clamp(c.y - fy * c.h, 0, ih - c.h)
   return { zoom: clampZoom(t.zoom), cx: (x + c.w / 2) / iw, cy: (y + c.h / 2) / ih }
 }

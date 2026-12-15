@@ -12,11 +12,12 @@ type Props = {
   slots: SlotContent[]
   onFrame: (frame: Frame) => void
   onToggle: (photoId: string) => void
+  onFlip: (photoId: string) => void
   onDelete: (photoId: string) => void
   onCompose: () => void
 }
 
-export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onDelete, onCompose }: Props) {
+export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onFlip, onDelete, onCompose }: Props) {
   const needed = frame.slots.length
   const picked = slots.map((slot) => photos.find((p) => p.id === slot.photoId)!)
   const ready = picked.length === needed
@@ -41,14 +42,17 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onDe
                 disabled={order < 0 && ready}
                 onClick={() => onToggle(photo.id)}
               >
-                <img src={photo.thumbUrl} alt="" />
+                <img className={photo.flipped ? 'flipped' : undefined} src={photo.thumbUrl} alt="" />
                 {order >= 0 && <span className="badge">{order + 1}</span>}
               </button>
               <div className="rebate">
                 <span className="frame-no" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <button aria-label={`Save photo ${index + 1}`} title="Save" onClick={() => saveFiles([photoFile(photo, index)])}>
+                <button aria-label={`Flip photo ${index + 1}`} aria-pressed={photo.flipped} title="Flip" onClick={() => onFlip(photo.id)}>
+                  <Icon name="mirror" />
+                </button>
+                <button aria-label={`Save photo ${index + 1}`} title="Save" onClick={async () => saveFiles([await photoFile(photo, index)])}>
                   <Icon name="download" />
                 </button>
                 <button aria-label={`Delete photo ${index + 1}`} title="Delete" onClick={() => onDelete(photo.id)}>
@@ -72,7 +76,7 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onDe
           </strong>
           <span>{ready ? 'Tap a photo to unpick it.' : `Pick ${needed - picked.length} more.`}</span>
         </p>
-        <button disabled={picked.length === 0} aria-label="Save picked photos" title="Save picked photos" onClick={() => saveFiles(picked.map(photoFile))}>
+        <button disabled={picked.length === 0} aria-label="Save picked photos" title="Save picked photos" onClick={async () => saveFiles(await Promise.all(picked.map(photoFile)))}>
           <Icon name="download" />
           <span className="wide">Save picked</span>
         </button>

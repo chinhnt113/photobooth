@@ -175,7 +175,7 @@ export function CaptureView({ photos, onPhotos, onOpenPool }: Props) {
         <button className="roll" onClick={onOpenPool} aria-label={`Open pool, ${photos.length} of ${POOL_LIMIT} photos`}>
           <span className="stack">
             {photos.slice(-3).map((photo) => (
-              <img key={photo.id} src={photo.thumbUrl} alt="" />
+              <img key={photo.id} className={photo.flipped ? 'flipped' : undefined} src={photo.thumbUrl} alt="" />
             ))}
           </span>
           <span className="caption">

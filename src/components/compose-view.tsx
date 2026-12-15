@@ -3,9 +3,10 @@ import type { Frame } from '../lib/frames.ts'
 import { loadImage, photoFile, type Photo } from '../lib/photo-pool.ts'
 import { exportFrame, FILTERS, renderFrame, type FilterId, type SlotContent } from '../lib/render-frame.ts'
 import { saveFiles } from '../lib/save-files.ts'
-import { clampZoom, MAX_ZOOM, MIN_ZOOM, panBy } from '../lib/slot-transform.ts'
+import { clampZoom, IDENTITY, panBy } from '../lib/slot-transform.ts'
 import { Icon } from './icons.tsx'
 import { LayoutPicker } from './layout-picker.tsx'
+import { PhotoEditBar } from './photo-edit-bar.tsx'
 import { SlotTray } from './slot-tray.tsx'
 
 type Props = {
@@ -17,10 +18,12 @@ type Props = {
   onFrame: (frame: Frame) => void
   onSlots: Dispatch<SetStateAction<SlotContent[]>>
   onFilter: (filter: FilterId) => void
+  onFlip: (photoId: string) => void
   onOpenPool: () => void
 }
 
 const NO_IMAGES: ReadonlyMap<string, HTMLImageElement> = new Map()
+const NO_FLIPS: ReadonlySet<string> = new Set()
 
 /** Decoded full-size images, kept only for the photos that sit in a slot. */
 function useSlotImages(photos: Photo[], slots: SlotContent[]) {
@@ -43,18 +46,21 @@ function FrameThumb({ frame }: { frame: Frame }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const scale = 96 / frame.height
   useEffect(() => {
-    renderFrame(ref.current!.getContext('2d')!, frame, [], NO_IMAGES, 'none', scale)
+    renderFrame(ref.current!.getContext('2d')!, frame, [], NO_IMAGES, NO_FLIPS, 'none', scale)
   }, [frame, scale])
   return <canvas ref={ref} width={Math.round(frame.width * scale)} height={96} />
 }
 
-export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onSlots, onFilter, onOpenPool }: Props) {
+export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onSlots, onFilter, onFlip, onOpenPool }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const gesture = useRef({ slot: -1, pinchDistance: 0 })
-  const [active, setActive] = useState(0)
+  const [selected, setActive] = useState(0)
   const [, setCanvasWidth] = useState(0)
   const images = useSlotImages(photos, slots)
+  // The slot the edit bar works on. A layout with fewer slots can leave the selection past the last photo.
+  const active = selected < slots.length ? selected : 0
+  const flipped = new Set(photos.filter((p) => p.flipped).map((p) => p.id))
 
   const missing = frame.slots.length - slots.length
   const complete = missing === 0 && slots.every((slot) => images.has(slot.photoId))
@@ -65,7 +71,7 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
     canvas.width = Math.min(frame.width, Math.round(canvas.clientWidth * devicePixelRatio))
     const scale = canvas.width / frame.width
     canvas.height = Math.round(frame.height * scale)
-    renderFrame(canvas.getContext('2d')!, frame, slots, images, filter, scale)
+    renderFrame(canvas.getContext('2d')!, frame, slots, images, flipped, filter, scale)
   })
 
   useEffect(() => {
@@ -89,27 +95,33 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
   const pan = (index: number, fx: number, fy: number) => {
     const image = images.get(slots[index]?.photoId)
     const { w, h } = frame.slots[index]
-    if (image) onSlots((all) => all.map((s, i) => (i === index ? { ...s, ...panBy(s, fx, fy, image.naturalWidth, image.naturalHeight, w, h) } : s)))
+    if (image) onSlots((all) => all.map((s, i) => (i === index ? { ...s, ...panBy(s, fx, fy, image.naturalWidth, image.naturalHeight, w, h, flipped.has(s.photoId)) } : s)))
   }
 
-  const onPointerDown = (e: PointerEvent<HTMLCanvasElement>) => {
+  // The gesture handlers sit on the band around the frame, not on the canvas. A strip is about 160 px wide on a phone, so a second finger often lands beside it and still has to count for a pinch.
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId)
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     gesture.current.pinchDistance = 0
+    const hit = slotAt(e.clientX, e.clientY)
     if (pointers.current.size === 1) {
-      gesture.current.slot = slotAt(e.clientX, e.clientY)
-      if (gesture.current.slot >= 0) setActive(gesture.current.slot)
+      gesture.current.slot = hit
+      if (hit >= 0) setActive(hit)
+    } else if (gesture.current.slot < 0) {
+      // The first finger missed the photos: pinch the one under the second finger, else the selected one.
+      gesture.current.slot = hit >= 0 ? hit : active
+      if (hit >= 0) setActive(hit)
     }
   }
 
-  const onPointerMove = (e: PointerEvent<HTMLCanvasElement>) => {
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const previous = pointers.current.get(e.pointerId)
     const index = gesture.current.slot
     if (!previous || index < 0) return
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (pointers.current.size === 1) {
       // One finger or the mouse: pan. Convert the screen distance to a fraction of the slot.
-      const perPixel = frame.width / e.currentTarget.getBoundingClientRect().width
+      const perPixel = frame.width / canvasRef.current!.getBoundingClientRect().width
       const { w, h } = frame.slots[index]
       pan(index, ((e.clientX - previous.x) * perPixel) / w, ((e.clientY - previous.y) * perPixel) / h)
     } else if (pointers.current.size === 2) {
@@ -121,7 +133,7 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
     }
   }
 
-  const onPointerEnd = (e: PointerEvent<HTMLCanvasElement>) => {
+  const onPointerEnd = (e: PointerEvent<HTMLDivElement>) => {
     pointers.current.delete(e.pointerId)
     gesture.current.pinchDistance = 0
   }
@@ -141,37 +153,46 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
   })
 
   const saveFrame = async () => {
-    const blob = await exportFrame(frame, slots, images, filter)
+    const blob = await exportFrame(frame, slots, images, flipped, filter)
     await saveFiles([new File([blob], `photobooth-${frame.id}-${Date.now()}.png`, { type: 'image/png' })])
   }
-  const savePhotos = () => saveFiles(slots.map((slot, i) => photoFile(photos.find((p) => p.id === slot.photoId)!, i)))
+  const savePhotos = async () => saveFiles(await Promise.all(slots.map((slot, i) => photoFile(photos.find((p) => p.id === slot.photoId)!, i))))
 
   const activeSlot = frame.slots[Math.min(active, frame.slots.length - 1)]
   const activeContent = slots[active]
+  const activePhoto = activeContent && photos.find((p) => p.id === activeContent.photoId)
   const percent = (value: number, total: number) => `${(value / total) * 100}%`
 
   return (
     <section className="compose">
-      <div className="stage" style={{ '--ratio': frame.width / frame.height } as CSSProperties}>
-        <canvas
-          ref={canvasRef}
-          aria-label="Frame preview. Drag a photo to move it, pinch or scroll to zoom."
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
+      <div className="viewer">
+        <div className="stage-wrap" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}>
+          <div className="stage-fit" style={{ '--ratio': frame.width / frame.height } as CSSProperties}>
+            <div className="stage">
+              <canvas ref={canvasRef} aria-label="Frame preview. Tap a photo to select it, drag to move it, pinch or scroll to zoom." />
+              {activeContent && (
+                <div
+                  className="active-slot"
+                  style={{
+                    left: percent(activeSlot.x, frame.width),
+                    top: percent(activeSlot.y, frame.height),
+                    width: percent(activeSlot.w, frame.width),
+                    height: percent(activeSlot.h, frame.height),
+                  }}
+                />
+              )}
+            </div>
+          </div>
+        </div>
+
+        <PhotoEditBar
+          index={active}
+          photo={activePhoto}
+          content={activeContent}
+          onZoomBy={(ratio) => zoomBy(active, ratio)}
+          onFlip={() => activePhoto && onFlip(activePhoto.id)}
+          onReset={() => onSlots((all) => all.map((s, i) => (i === active ? { ...s, ...IDENTITY } : s)))}
         />
-        {activeContent && (
-          <div
-            className="active-slot"
-            style={{
-              left: percent(activeSlot.x, frame.width),
-              top: percent(activeSlot.y, frame.height),
-              width: percent(activeSlot.w, frame.width),
-              height: percent(activeSlot.h, frame.height),
-            }}
-          />
-        )}
       </div>
 
       <div className="side">
@@ -188,19 +209,7 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
           <div className="group">
             <h2>Photos</h2>
             <SlotTray photos={photos} slotCount={frame.slots.length} slots={slots} active={active} onActive={setActive} onSlots={onSlots} />
-            <label className="zoom">
-              Zoom of photo {active + 1}
-              <input
-                type="range"
-                min={MIN_ZOOM}
-                max={MAX_ZOOM}
-                step={0.01}
-                disabled={!activeContent}
-                value={activeContent?.zoom ?? 1}
-                onChange={(e) => zoomBy(active, Number(e.target.value) / (activeContent?.zoom ?? 1))}
-              />
-            </label>
-            <p className="hint">Drag a photo on the frame to move it, pinch or scroll to zoom. Drag one thumbnail onto another to swap them.</p>
+            <p className="hint">Tap a photo here or on the frame to edit it. Drag one thumbnail onto another to swap them.</p>
           </div>
 
           <div className="group">
@@ -235,9 +244,9 @@ export function ComposeView({ photos, frames, frame, slots, filter, onFrame, onS
         </div>
 
         <div className="actionbar">
-          <button disabled={slots.length === 0} onClick={savePhotos}>
+          <button disabled={slots.length === 0} aria-label="Save photos" title="Save photos" onClick={savePhotos}>
             <Icon name="download" />
-            Save photos
+            <span className="wide">Save photos</span>
           </button>
           <button className="primary" disabled={!complete} onClick={saveFrame}>
             Save frame as PNG

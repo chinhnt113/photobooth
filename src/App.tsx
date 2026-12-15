@@ -3,7 +3,7 @@ import { CaptureView } from './components/capture-view.tsx'
 import { ComposeView } from './components/compose-view.tsx'
 import { PoolView } from './components/pool-view.tsx'
 import { loadFrames, type Frame } from './lib/frames.ts'
-import { POOL_LIMIT, type Photo } from './lib/photo-pool.ts'
+import { mirroredBlob, POOL_LIMIT, type Photo } from './lib/photo-pool.ts'
 import type { FilterId, SlotContent } from './lib/render-frame.ts'
 import { IDENTITY } from './lib/slot-transform.ts'
 
@@ -39,6 +39,13 @@ export function App() {
     if (photo) URL.revokeObjectURL(photo.thumbUrl)
     setPhotos((pool) => pool.filter((p) => p.id !== id))
     setSlots((all) => all.filter((s) => s.photoId !== id))
+  }
+
+  const flipPhoto = (id: string) => {
+    const photo = photos.find((p) => p.id === id)
+    // Encode the mirrored copy now, so a later save hands it to the share sheet without a wait.
+    if (photo && !photo.flipped) void mirroredBlob(photo.blob)
+    setPhotos((pool) => pool.map((p) => (p.id === id ? { ...p, flipped: !p.flipped } : p)))
   }
 
   const togglePick = (id: string) =>
@@ -91,6 +98,7 @@ export function App() {
             slots={slots}
             onFrame={chooseFrame}
             onToggle={togglePick}
+            onFlip={flipPhoto}
             onDelete={deletePhoto}
             onCompose={() => setTab('compose')}
           />
@@ -105,6 +113,7 @@ export function App() {
             onFrame={chooseFrame}
             onSlots={setSlots}
             onFilter={setFilter}
+            onFlip={flipPhoto}
             onOpenPool={() => setTab('pool')}
           />
         )}

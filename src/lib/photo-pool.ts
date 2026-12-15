@@ -1,11 +1,13 @@
 // The pool keeps every photo as a JPEG Blob plus a small thumbnail. Full-size bitmaps are decoded only for the few photos placed in a frame, because 50 decoded photos run Safari on iPhone out of memory.
 
 export const POOL_LIMIT = 50
-const THUMB_EDGE = 240
+// Enough for a pool tile two to a row on a phone screen.
+const THUMB_EDGE = 360
 // ponytail: uploads are scaled down to this long edge, enough for a 1200x1800 print. Raise it if frames get bigger.
 const MAX_EDGE = 2048
 
-export type Photo = { id: string; blob: Blob; thumbUrl: string; width: number; height: number }
+// `blob` is always the photo as it was shot. `flipped` says to show and save it mirrored left to right, so the flip is a flag and never a re-encode of the original.
+export type Photo = { id: string; blob: Blob; thumbUrl: string; width: number; height: number; flipped: boolean }
 
 // Two canvases reused for every photo. iOS Safari caps total canvas memory and frees it lazily, so a fresh canvas per shot can hit the cap during a long burst.
 const fullCanvas = document.createElement('canvas')
@@ -34,7 +36,7 @@ export async function makePhoto(source: CanvasImageSource, sw: number, sh: numbe
 
   // toBlob snapshots the canvas when it is called, so both calls are made before the first await.
   const [blob, thumb] = await Promise.all([toJpeg(fullCanvas, 0.92), toJpeg(thumbCanvas, 0.7)])
-  return { id: crypto.randomUUID(), blob, thumbUrl: URL.createObjectURL(thumb), width, height }
+  return { id: crypto.randomUUID(), blob, thumbUrl: URL.createObjectURL(thumb), width, height, flipped: false }
 }
 
 /** Decode a Blob through an <img>, which applies the EXIF rotation of phone photos. */
@@ -66,5 +68,28 @@ export async function photosFromFiles(files: File[]): Promise<{ photos: Photo[];
   return { photos, failed }
 }
 
-export const photoFile = (photo: Photo, index: number) =>
-  new File([photo.blob], `photobooth-${index + 1}.jpg`, { type: 'image/jpeg' })
+// The mirrored JPEG of a flipped photo, encoded once from the original Blob and kept as long as the original lives. Unflipping goes back to the original itself, so any number of flips costs at most one re-encode and an even number gives back the exact original bytes.
+const mirroredBlobs = new WeakMap<Blob, Promise<Blob>>()
+
+export function mirroredBlob(original: Blob): Promise<Blob> {
+  let mirrored = mirroredBlobs.get(original)
+  if (!mirrored) {
+    mirrored = loadImage(original).then((image) => {
+      // The shared canvas is sized, drawn and snapshotted without yielding, the same way makePhoto uses it.
+      fullCanvas.width = image.naturalWidth
+      fullCanvas.height = image.naturalHeight
+      const ctx = fullCanvas.getContext('2d')!
+      ctx.setTransform(-1, 0, 0, 1, fullCanvas.width, 0)
+      ctx.drawImage(image, 0, 0)
+      return toJpeg(fullCanvas, 0.92)
+    })
+    // A failed encode is not kept, so the next save tries again.
+    mirrored.catch(() => mirroredBlobs.delete(original))
+    mirroredBlobs.set(original, mirrored)
+  }
+  return mirrored
+}
+
+/** The file a photo is saved as: the untouched original, or its mirrored copy when the photo is flipped. */
+export const photoFile = async (photo: Photo, index: number) =>
+  new File([photo.flipped ? await mirroredBlob(photo.blob) : photo.blob], `photobooth-${index + 1}.jpg`, { type: 'image/jpeg' })

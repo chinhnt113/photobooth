@@ -37,12 +37,13 @@ function applyMatrix(pixels: Uint8ClampedArray, m: number[]) {
   }
 }
 
-/** Draw the frame onto `ctx` at `scale` times its print size. Slots without a photo get a grey placeholder. */
+/** Draw the frame onto `ctx` at `scale` times its print size. Slots without a photo get a grey placeholder. Photos whose id is in `flipped` are drawn mirrored left to right. */
 export function renderFrame(
   ctx: CanvasRenderingContext2D,
   frame: Frame,
   contents: (SlotContent | undefined)[],
   images: ReadonlyMap<string, HTMLImageElement>,
+  flipped: ReadonlySet<string>,
   filter: FilterId,
   scale: number,
 ) {
@@ -60,7 +61,14 @@ export function renderFrame(
       return
     }
     const crop = sourceCrop(image.naturalWidth, image.naturalHeight, slot.w, slot.h, content)
+    ctx.save()
+    if (flipped.has(content.photoId)) {
+      // Mirror about the slot's vertical centre line. The crop is the same part of the photo either way, which is why a flip keeps the zoom and the position.
+      ctx.translate(2 * slot.x + slot.w, 0)
+      ctx.scale(-1, 1)
+    }
     ctx.drawImage(image, crop.x, crop.y, crop.w, crop.h, slot.x, slot.y, slot.w, slot.h)
+    ctx.restore()
     if (matrix) {
       // getImageData works in device pixels and ignores the scale set above.
       const x = Math.round(slot.x * scale)
@@ -79,12 +87,13 @@ export function exportFrame(
   frame: Frame,
   contents: SlotContent[],
   images: ReadonlyMap<string, HTMLImageElement>,
+  flipped: ReadonlySet<string>,
   filter: FilterId,
 ): Promise<Blob> {
   const canvas = document.createElement('canvas')
   canvas.width = frame.width
   canvas.height = frame.height
-  renderFrame(canvas.getContext('2d')!, frame, contents, images, filter, 1)
+  renderFrame(canvas.getContext('2d')!, frame, contents, images, flipped, filter, 1)
   return new Promise((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG export failed'))), 'image/png'),
   )

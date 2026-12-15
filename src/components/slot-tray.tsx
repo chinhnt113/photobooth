@@ -13,7 +13,7 @@ type Props = {
 
 type Drag = { from: number; startX: number; startY: number; dx: number; dy: number }
 
-/** The slots as a row of thumbnails. Drag one onto another to swap the two photos; a tap selects the slot for the zoom slider. Pointer events are used because HTML drag and drop does not fire on touch screens. */
+/** The slots as a row of thumbnails. Drag one onto another to swap the two photos; a tap selects the slot for the edit bar. Pointer events are used because HTML drag and drop does not fire on touch screens. */
 export function SlotTray({ photos, slotCount, slots, active, onActive, onSlots }: Props) {
   const listRef = useRef<HTMLOListElement>(null)
   const [drag, setDrag] = useState<Drag | null>(null)
@@ -60,7 +60,7 @@ export function SlotTray({ photos, slotCount, slots, active, onActive, onSlots }
             onPointerUp={end}
             onPointerCancel={end}
           >
-            {photo && <img src={photo.thumbUrl} alt="" draggable={false} />}
+            {photo && <img className={photo.flipped ? 'flipped' : undefined} src={photo.thumbUrl} alt="" draggable={false} />}
             <span className="badge">{index + 1}</span>
           </li>
         )
