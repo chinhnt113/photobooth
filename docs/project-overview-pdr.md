@@ -24,12 +24,15 @@ The free web photobooths found in the scan (BeautyPlus, Floot, Airbrush, Photobo
 
 - The pool holds up to 50 photos per session.
 - A grid view of the pool, where a bad photo can be deleted.
+- A flip button under each photo mirrors it left to right. The flip belongs to the photo, so it shows in the pool, in the frame, in the saved frame and in the photo saved on its own.
 
 ### Compose
 
 - Choose a layout: vertical strips of 3 and 4 slots and a 2x2 grid at minimum.
 - Select exactly as many photos as the layout has slots. Drag to reorder photos between slots.
-- Zoom and pan each photo inside its slot: pinch on touch screens, mouse wheel or a slider on desktop.
+- Zoom and pan each photo inside its slot: pinch and drag on touch screens, mouse wheel and drag on desktop.
+- An edit bar for the selected photo sits directly under the frame, in view on a phone without scrolling. It names the photo it edits and holds zoom out, a zoom slider, zoom in, flip, and a reset that returns zoom and position to the default. Tapping a photo on the frame or in the tray selects it.
+- Flipping a photo keeps its zoom and position: the same part of the picture stays in the slot, mirrored. The original JPEG is never re-encoded by a flip, so flipping back gives the original bytes.
 - A few plain-colour frames, a few themed frames, and a few basic filters such as black and white, warm and vintage.
 
 ### Save

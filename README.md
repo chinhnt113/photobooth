@@ -7,8 +7,8 @@ The agreed scope, constraints and acceptance criteria are in [docs/project-overv
 ## Using it
 
 1. **Shoot.** The shutter takes one photo per press. Countdown waits a few seconds first, and Burst keeps shooting at a fixed interval until you stop it. You can mirror the picture, flip between the front and back camera, and upload photos you already have. The pool holds 50 photos.
-2. **Pool.** Choose a layout, then tap as many photos as the layout has slots. Each photo can be saved on its own or deleted.
-3. **Compose.** Drag a photo to move it inside its slot. Pinch, scroll the mouse wheel or use the slider to zoom. Drag a thumbnail onto another to swap two slots. Pick a frame and a filter, then save the frame as a PNG at print resolution, 600x1800 pixels for a 2x6 inch strip.
+2. **Pool.** Choose a layout, then tap as many photos as the layout has slots. Under each photo are three buttons: flip it left to right, save it on its own, or delete it. A flipped photo stays flipped in the frame and when it is saved.
+3. **Compose.** Tap a photo on the frame to select it. The bar under the frame edits the selected photo: Zoom out, the slider and Zoom in change its size, Flip mirrors it, and Reset puts zoom and position back. You can also drag a photo to move it inside its slot, and pinch or scroll the mouse wheel to zoom. A pinch works with one finger on the photo and the other beside the frame. Drag a thumbnail onto another to swap two slots. Pick a frame and a filter, then save the frame as a PNG at print resolution, 600x1800 pixels for a 2x6 inch strip.
 
 On a phone, saving opens the share sheet, where "Save Image" puts the file in the photo library. On a desktop it is a normal download.
 
@@ -71,7 +71,7 @@ Vite, React and TypeScript, with the plain Canvas 2D API.
 
 - [src/lib/slot-transform.ts](src/lib/slot-transform.ts) turns a zoom and a pan into the rectangle of the photo that fills a slot. The transform is independent of resolution.
 - [src/lib/render-frame.ts](src/lib/render-frame.ts) draws a frame. The preview and the export call the same function with a different scale, which is why the saved PNG matches the screen.
-- [src/lib/photo-pool.ts](src/lib/photo-pool.ts) keeps every photo as a JPEG Blob plus a small thumbnail. Full-size images are decoded only for the photos placed in a frame, because 50 decoded photos run Safari on iPhone out of memory.
+- [src/lib/photo-pool.ts](src/lib/photo-pool.ts) keeps every photo as a JPEG Blob plus a small thumbnail. Full-size images are decoded only for the photos placed in a frame, because 50 decoded photos run Safari on iPhone out of memory. A flip is a flag on the photo: the frame draws the original mirrored, and the mirrored JPEG for saving is encoded once and cached.
 - [src/lib/save-files.ts](src/lib/save-files.ts) saves through the Web Share API on touch devices and falls back to a download.
 
 ## Deploy
