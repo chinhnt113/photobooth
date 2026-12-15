@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties } from 'react'
 import { makePhoto, photosFromFiles, POOL_LIMIT, type Photo } from '../lib/photo-pool.ts'
-import { Icon } from './icons.tsx'
+import { Icon, Mascot } from './icons.tsx'
 
 type Mode = 'manual' | 'countdown' | 'burst'
 const MODES: { id: Mode; label: string }[] = [
@@ -125,6 +125,7 @@ export function CaptureView({ photos, onPhotos, onOpenPool }: Props) {
             <video ref={videoRef} autoPlay playsInline muted style={{ transform: mirror ? 'scaleX(-1)' : undefined }} />
             {cameraFailed && (
               <p className="camera-error" role="alert">
+                <Mascot />
                 The camera could not start. Open this link in Safari or Chrome and allow camera access. You can still upload photos below.
               </p>
             )}

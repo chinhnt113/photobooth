@@ -11,6 +11,20 @@ const PATHS = {
   reset: 'M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8M4.5 4.3v4.5H9',
 }
 
+/** The small cloud that keeps an empty or broken screen company. Decorative: the text beside it says what happened. */
+export function Mascot() {
+  return (
+    <svg className="mascot" viewBox="0 0 96 72" aria-hidden="true">
+      <path className="mascot-body" d="M24 62a18 18 0 0 1-3-35.7A24 24 0 0 1 66 20a22 22 0 0 1 6 42z" />
+      <ellipse className="mascot-cheek" cx="29" cy="49" rx="5" ry="3.2" />
+      <ellipse className="mascot-cheek" cx="67" cy="49" rx="5" ry="3.2" />
+      <circle cx="38" cy="42" r="3.2" />
+      <circle cx="58" cy="42" r="3.2" />
+      <path className="mascot-smile" d="M43 48q5 5 10 0" />
+    </svg>
+  )
+}
+
 /** Decorative only: the button around it carries the label. */
 export function Icon({ name }: { name: keyof typeof PATHS }) {
   return (

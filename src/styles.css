@@ -1,26 +1,33 @@
-/* Print table: photos and frames are prints lying on album paper. Every colour, radius and shadow below comes from these tokens. */
+/* Sticker shop: a strawberry-milk page, white cards, and chunky pill buttons that squish like jelly. Every colour, radius and shadow below comes from these tokens. */
 :root {
   color-scheme: light;
 
-  --paper: oklch(0.94 0.018 85);
-  --paper-raised: oklch(0.985 0.006 85);
-  --paper-sunk: oklch(0.895 0.022 85);
-  --line: oklch(0.78 0.022 80);
-  --ink: oklch(0.22 0.02 60);
-  --ink-soft: oklch(0.42 0.022 65);
-  /* The dark of the booth: the viewfinder and the contact sheet. */
-  --booth: oklch(0.2 0.015 60);
-  --booth-glass: oklch(0.2 0.015 60 / 0.62);
-  --booth-text: oklch(0.93 0.015 85);
-  --booth-soft: oklch(0.74 0.025 85);
-  /* Safelight red. Kept for the shutter, the one primary action per screen, and picked photos. */
-  --accent: oklch(0.56 0.2 30);
-  --accent-deep: oklch(0.49 0.19 30);
-  --on-accent: oklch(0.985 0.006 85);
+  --paper: #fff3f7;
+  --paper-raised: #ffffff;
+  --paper-sunk: #ffe1ea;
+  --line: #f6bfd0;
+  /* The darker lip under a jelly button. */
+  --edge: #eea3bb;
+  --ink: #4a2338;
+  --ink-soft: #7a4a62;
+  /* The dark behind the camera picture, and the glass controls on top of it. */
+  --booth: #3b1d2e;
+  --booth-glass: rgb(59 29 46 / 0.62);
+  --booth-text: #fff3f7;
+  --booth-soft: #e7c3d2;
+  /* Raspberry. White text on it passes AA, so it carries the primary action, the chosen option and picked photos. It is a fill, never small text on pink. */
+  --accent: #d6336c;
+  --accent-deep: #b3245a;
+  --on-accent: #ffffff;
+  /* Pastels for decoration only. */
+  --butter: #fff1c2;
+  --mint: #c9f0de;
+  --lilac: #e2d4ff;
   --focus: var(--ink);
 
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', 'Noto Serif', Georgia, serif;
+  /* Rounded where the system has such a face (SF Rounded on Apple devices), the plain system face elsewhere. */
+  --font-ui: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Nunito', 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-ui);
 
   --s1: 4px;
   --s2: 8px;
@@ -29,14 +36,19 @@
   --s5: 24px;
   --s6: 32px;
 
-  --r-control: 12px;
-  --r-inner: 9px;
-  --r-print: 2px;
+  /* Pills for controls, soft corners for cards and photos. */
+  --r-control: 999px;
+  --r-inner: 999px;
+  --r-card: 22px;
+  --r-chip: 16px;
+  --r-print: 12px;
 
-  --shadow-print: 0 1px 1px oklch(0.3 0.04 60 / 0.14), 0 4px 10px oklch(0.3 0.04 60 / 0.12), 0 16px 32px oklch(0.3 0.04 60 / 0.16);
-  --shadow-small: 0 1px 2px oklch(0.3 0.04 60 / 0.24), 0 3px 8px oklch(0.3 0.04 60 / 0.14);
+  --shadow-print: 0 1px 1px rgb(120 40 80 / 0.1), 0 4px 10px rgb(120 40 80 / 0.1), 0 16px 32px rgb(120 40 80 / 0.14);
+  --shadow-small: 0 1px 2px rgb(120 40 80 / 0.16), 0 3px 8px rgb(120 40 80 / 0.1);
 
   --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  /* Overshoots a little, for things that pop. */
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --header-h: 56px;
 
   font-family: var(--font-ui);
@@ -50,7 +62,8 @@
 
 body {
   margin: 0;
-  background: var(--paper);
+  /* Faint polka dots on the page. */
+  background: var(--paper) radial-gradient(var(--paper-sunk) 1.5px, transparent 2px) 0 0 / 22px 22px;
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -93,10 +106,10 @@ img.flipped {
 button,
 select {
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
   background: var(--paper-raised);
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: var(--r-control);
   min-height: 44px;
   padding: 0 var(--s4);
@@ -110,13 +123,28 @@ button {
   gap: var(--s2);
   white-space: nowrap;
   transition:
-    transform 100ms var(--ease),
+    transform 120ms var(--bounce),
+    box-shadow 120ms var(--ease),
     background-color 150ms var(--ease),
     border-color 150ms var(--ease);
 }
 
 button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.96);
+}
+
+/* Jelly buttons: the ones that stand on the page have a lip underneath and sink onto it when pressed. */
+button.primary,
+.actionbar button,
+.callout button {
+  box-shadow: 0 3px 0 var(--edge);
+}
+
+button.primary:active:not(:disabled),
+.actionbar button:active:not(:disabled),
+.callout button:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--edge);
 }
 
 button:disabled,
@@ -126,21 +154,22 @@ select:disabled {
 }
 
 button.primary {
+  --edge: var(--accent-deep);
   background: var(--accent);
-  border-color: transparent;
+  border-color: var(--accent);
   color: var(--on-accent);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 @media (hover: hover) {
   button:hover:not(:disabled),
   select:hover:not(:disabled) {
-    border-color: var(--ink);
+    border-color: var(--accent);
   }
 
   button.primary:hover:not(:disabled) {
     background: var(--accent-deep);
-    border-color: transparent;
+    border-color: var(--accent-deep);
   }
 }
 
@@ -148,7 +177,7 @@ select {
   appearance: none;
   padding-right: var(--s6);
   /* The chevron is drawn in the ink colour; a data URL cannot read the token. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23221811' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2338' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right var(--s2) center;
   background-size: 1.125rem;
@@ -156,11 +185,11 @@ select {
 
 :focus-visible,
 label:has(input:focus-visible) {
-  outline: 2px solid var(--focus);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
-/* One choice out of a few: a sunk track with the chosen option inked in. */
+/* One choice out of a few: a pink track with the chosen option filled in raspberry. */
 .segmented {
   display: inline-flex;
   max-width: 100%;
@@ -189,13 +218,23 @@ label:has(input:focus-visible) {
 }
 
 .segmented button[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper-raised);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 0 var(--accent-deep);
+  animation: squish 260ms var(--bounce);
+}
+
+/* The chosen option settles in with a small bounce. */
+@keyframes squish {
+  from {
+    transform: scale(0.88);
+  }
 }
 
 /* The layout chips: a drawing of the slots over the layout's name. */
 .layouts {
   position: relative;
+  border-radius: 20px;
 }
 
 .layouts button {
@@ -204,6 +243,7 @@ label:has(input:focus-visible) {
   min-width: 52px;
   min-height: 60px;
   padding: 0 var(--s2);
+  border-radius: var(--r-chip);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }
@@ -240,7 +280,7 @@ label:has(input:focus-visible) {
   min-height: calc(var(--header-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) max(var(--s3), env(safe-area-inset-right)) 0 max(var(--s3), env(safe-area-inset-left));
   background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--paper-sunk);
 }
 
 .brand {
@@ -263,9 +303,13 @@ label:has(input:focus-visible) {
   fill: var(--paper-raised);
 }
 
+.mark .mark-heart {
+  fill: var(--butter);
+}
+
 h1 {
   margin: 0;
-  font: italic 700 1.375rem/1 var(--font-display);
+  font: 800 1.375rem/1 var(--font-display);
   letter-spacing: -0.01em;
 }
 
@@ -285,19 +329,21 @@ h1 {
   gap: 6px;
 }
 
-/* The short rule between two steps. */
+/* The dot between two steps. */
 .steps button + button::before {
   content: '';
   position: absolute;
-  left: calc(-1 * var(--s3) + 2px);
-  width: var(--s2);
-  height: 1px;
-  background: var(--ink-soft);
+  left: calc(-1 * var(--s3) + 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
 }
 
 .steps button[aria-current] {
-  background: var(--ink);
-  color: var(--paper-raised);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 2px 0 var(--accent-deep);
 }
 
 .step-n {
@@ -336,7 +382,6 @@ h1 {
 
   .steps button + button::before {
     left: -7px;
-    width: 6px;
   }
 
   .segmented button {
@@ -347,6 +392,15 @@ h1 {
 @media (max-width: 359px) {
   .step-n {
     display: none;
+  }
+
+  /* Leaves the status line room for its two short lines. */
+  .actionbar button.primary {
+    padding: 0 var(--s3);
+  }
+
+  .actionbar .status strong {
+    font-size: 0.875rem;
   }
 
   .steps button {
@@ -429,7 +483,7 @@ main > .capture {
   height: 100%;
   overflow: hidden;
   background: var(--booth);
-  border-radius: var(--r-control);
+  border-radius: var(--r-card);
   box-shadow: var(--shadow-print);
 }
 
@@ -459,6 +513,8 @@ main > .capture {
   padding: var(--s5) var(--s5) calc(var(--s5) + 52px);
   display: grid;
   place-content: center;
+  justify-items: center;
+  gap: var(--s3);
   text-align: center;
   text-wrap: balance;
   background: var(--booth);
@@ -471,14 +527,14 @@ main > .capture {
   inset: 0;
   display: grid;
   place-items: center;
-  font: italic 700 9rem/1 var(--font-display);
+  font: 800 9rem/1 var(--font-display);
   font-variant-numeric: lining-nums;
   color: var(--paper-raised);
   text-shadow:
-    0 1px 3px var(--booth-glass),
-    0 4px 28px var(--booth);
+    0 4px 0 var(--accent),
+    0 6px 28px var(--booth);
   pointer-events: none;
-  animation: tick 320ms var(--ease);
+  animation: tick 380ms var(--bounce);
 }
 
 @keyframes tick {
@@ -536,7 +592,7 @@ main > .capture {
   border-radius: 22px;
   background-color: transparent;
   /* The same chevron in the light booth text colour. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ece7dd' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff3f7' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
   color: inherit;
   font-size: inherit;
   font-variant-numeric: tabular-nums;
@@ -585,23 +641,26 @@ button.glass[aria-pressed='true'] {
   align-self: center;
 }
 
+/* A white ring around a raspberry jelly with a heart on it. */
 .shutter {
   width: 84px;
   height: 84px;
   padding: 0;
-  border: 3px solid var(--ink);
+  border: 4px solid var(--line);
   border-radius: 50%;
   background: var(--paper-raised);
-  box-shadow: var(--shadow-small);
+  box-shadow: 0 4px 0 var(--edge);
 }
 
 .shutter span {
-  width: 66px;
-  height: 66px;
-  border-radius: 33px;
-  background: var(--accent);
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  /* The heart is a picture inside the stylesheet, so nothing is fetched. */
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Cpath fill='%23fff' d='M0 34C-46 2-52-30-28-42-14-49-3-40 0-28 3-40 14-49 28-42 52-30 46 2 0 34z'/%3E%3C/svg%3E") center / 46% no-repeat;
+  box-shadow: inset 0 -4px 0 var(--accent-deep);
   transition:
-    transform 150ms var(--ease),
+    transform 150ms var(--bounce),
     border-radius 150ms var(--ease);
 }
 
@@ -609,6 +668,8 @@ button.glass[aria-pressed='true'] {
 .shutter span.stop {
   transform: scale(0.46);
   border-radius: 14px;
+  background-image: none;
+  box-shadow: none;
 }
 
 .shutter:active:not(:disabled) {
@@ -636,11 +697,11 @@ button.glass[aria-pressed='true'] {
   min-height: 44px;
   padding: var(--s1) var(--s2);
   border: 0;
-  border-radius: var(--r-control);
+  border-radius: var(--r-chip);
   background: transparent;
   color: var(--ink-soft);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -661,8 +722,9 @@ button.glass[aria-pressed='true'] {
 
 .stack:empty,
 .upload .stack {
-  border: 1.5px dashed var(--ink-soft);
+  border: 2px dashed var(--edge);
   border-radius: var(--r-print);
+  background: var(--paper-raised);
 }
 
 .stack img {
@@ -697,7 +759,7 @@ button.glass[aria-pressed='true'] {
   }
 }
 
-/* Pool: a contact sheet. */
+/* Pool: a sheet of photo cards. */
 
 .pool {
   display: flex;
@@ -715,8 +777,18 @@ button.glass[aria-pressed='true'] {
 
 .title {
   margin: 0;
-  font: italic 700 1.625rem/1.15 var(--font-display);
+  font: 800 1.625rem/1.15 var(--font-display);
   letter-spacing: -0.01em;
+}
+
+/* A sparkle after the title. It is a picture inside the stylesheet, so nothing is fetched. */
+.title::after {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath fill='%23d6336c' d='M0-50C4-14 14-4 50 0 14 4 4 14 0 50-4 14-14 4-50 0-14-4-4-14 0-50z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .empty {
@@ -725,45 +797,93 @@ button.glass[aria-pressed='true'] {
   padding: var(--s6) var(--s5);
   display: grid;
   place-content: center;
+  justify-items: center;
+  gap: var(--s3);
   text-align: center;
   text-wrap: balance;
   color: var(--ink-soft);
-  border: 1.5px dashed var(--line);
-  border-radius: var(--r-control);
+  background: var(--paper-raised);
+  border: 2px dashed var(--line);
+  border-radius: var(--r-card);
+}
+
+/* The small cloud that keeps an empty or broken screen company. It bobs a little. */
+.mascot {
+  width: 96px;
+  height: 72px;
+  flex: none;
+  fill: var(--ink);
+  animation: bob 2.6s ease-in-out infinite alternate;
+}
+
+.mascot-body {
+  fill: var(--paper-sunk);
+  stroke: var(--line);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.mascot-cheek {
+  fill: var(--edge);
+}
+
+.mascot-smile {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-5px);
+  }
 }
 
 .sheet {
-  --focus: var(--booth-text);
   list-style: none;
   margin: 0;
-  padding: var(--s2) var(--s2) 0;
+  padding: 0;
   display: grid;
-  /* A tile is at least as wide as the three 44 px buttons under it, which makes two to a row on a phone. */
+  /* A card is at least as wide as the three 44 px buttons under its photo, which makes two to a row on a phone. */
   grid-template-columns: repeat(auto-fill, minmax(clamp(132px, 13vw, 160px), 1fr));
-  gap: 0 var(--s1);
-  background: var(--booth);
-  border-radius: var(--r-print);
-  box-shadow: var(--shadow-print);
+  gap: var(--s3);
 }
 
 .sheet:empty {
   display: none;
 }
 
+/* One photo card: the photo on top, its three buttons underneath. */
 .sheet li {
   position: relative;
   display: grid;
+  background: var(--paper-raised);
+  border: 2px solid var(--paper-raised);
+  border-radius: 18px;
+  box-shadow: var(--shadow-small);
+  transition:
+    border-color 150ms var(--ease),
+    background-color 150ms var(--ease);
+}
+
+.sheet li.picked {
+  background: var(--paper-sunk);
+  border-color: var(--accent);
 }
 
 .sheet .thumb {
   position: relative;
   aspect-ratio: 1;
-  width: 100%;
+  /* The photo keeps a small margin; the buttons below use the card's full width, which a 320 px phone needs. */
+  width: calc(100% - 2 * var(--s1));
+  margin: var(--s1) var(--s1) 0;
   min-height: 0;
   padding: 0;
   border: 0;
-  border-radius: 0;
-  background: var(--booth);
+  border-radius: var(--r-print);
+  overflow: hidden;
+  background: var(--paper-sunk);
 }
 
 .sheet .thumb:disabled {
@@ -771,7 +891,7 @@ button.glass[aria-pressed='true'] {
 }
 
 .sheet .thumb:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .sheet .thumb img {
@@ -786,15 +906,7 @@ button.glass[aria-pressed='true'] {
   opacity: 0.38;
 }
 
-/* The grease-pencil ring around a picked frame. */
-.sheet .picked .thumb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 3px solid var(--accent);
-}
-
-/* The film edge under each frame: its number, and the three things you can do with one photo. They sit here, off the photo, so a tap meant to pick never deletes. */
+/* Under each photo: its number, and the three things you can do with one photo. They sit here, off the photo, so a tap meant to pick never deletes. */
 .rebate {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 44px 44px 44px;
@@ -803,17 +915,18 @@ button.glass[aria-pressed='true'] {
 
 .frame-no {
   overflow: hidden;
-  font-size: 0.625rem;
+  padding-left: var(--s2);
+  font-size: 0.6875rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--booth-soft);
+  color: var(--ink-soft);
 }
 
 .rebate button {
   padding: 0;
   border: 0;
-  border-radius: var(--r-inner);
   background: transparent;
-  color: var(--booth-soft);
+  color: var(--ink-soft);
 }
 
 .rebate .icon {
@@ -822,13 +935,20 @@ button.glass[aria-pressed='true'] {
 }
 
 .rebate button[aria-pressed='true'] {
-  color: var(--booth-text);
-  background: oklch(1 0 0 / 0.12);
+  color: var(--on-accent);
+  background: var(--accent);
+  /* A disc smaller than the 44 px tap area. */
+  background-clip: content-box;
+  padding: 5px;
 }
 
 @media (hover: hover) {
   .rebate button:hover {
-    color: var(--booth-text);
+    color: var(--ink);
+  }
+
+  .rebate button[aria-pressed='true']:hover {
+    color: var(--on-accent);
   }
 }
 
@@ -851,12 +971,13 @@ button.glass[aria-pressed='true'] {
 }
 
 .sheet .badge {
-  animation: pop 180ms var(--ease);
+  box-shadow: 0 2px 0 var(--accent-deep);
+  animation: pop 260ms var(--bounce);
 }
 
 @keyframes pop {
   from {
-    transform: scale(0.5);
+    transform: scale(0.3);
   }
 }
 
@@ -880,16 +1001,17 @@ button.glass[aria-pressed='true'] {
 
 .pips {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: -2px;
-  height: 3px;
+  left: var(--s4);
+  right: var(--s4);
+  top: -3px;
+  height: 5px;
   display: flex;
   gap: 3px;
 }
 
 .pips i {
   flex: 1;
+  border-radius: 3px;
   background: var(--line);
   transition: background-color 150ms var(--ease);
 }
@@ -927,7 +1049,7 @@ button.glass[aria-pressed='true'] {
   }
 }
 
-/* Compose: the frame is the print on the table. */
+/* Compose: the frame is the star, with its tools right under it. */
 
 .compose {
   display: flex;
@@ -1003,8 +1125,9 @@ button.glass[aria-pressed='true'] {
   gap: var(--s1) var(--s2);
   padding: var(--s2);
   background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  border: 2px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: 0 3px 0 var(--line);
 }
 
 .edit-title {
@@ -1046,13 +1169,15 @@ button.glass[aria-pressed='true'] {
   min-height: 52px;
   padding: 0 var(--s2);
   border-color: transparent;
+  border-radius: var(--r-chip);
   background: transparent;
   font-size: 0.75rem;
 }
 
 .tool[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper-raised);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .zoom-row {
@@ -1090,9 +1215,20 @@ button.glass[aria-pressed='true'] {
 
 .group h2 {
   margin: 0;
-  font-size: 0.8125rem;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 800;
   color: var(--ink-soft);
+}
+
+/* A small heart in front of each heading. */
+.group h2::before {
+  content: '';
+  width: 0.8em;
+  height: 0.8em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-54 -50 108 90'%3E%3Cpath fill='%23eea3bb' d='M0 34C-46 2-52-30-28-42-14-49-3-40 0-28 3-40 14-49 28-42 52-30 46 2 0 34z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .callout {
@@ -1103,9 +1239,9 @@ button.glass[aria-pressed='true'] {
   align-items: center;
   justify-content: space-between;
   gap: var(--s2) var(--s3);
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--r-control);
+  background: var(--butter);
+  border: 2px solid #f3dd96;
+  border-radius: var(--r-card);
 }
 
 .callout span {
@@ -1135,7 +1271,7 @@ button.glass[aria-pressed='true'] {
 }
 
 .tray li.active {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -1156,11 +1292,12 @@ button.glass[aria-pressed='true'] {
 .tray .badge {
   left: -8px;
   top: -8px;
-  min-width: 20px;
-  height: 20px;
+  min-width: 22px;
+  height: 22px;
   padding: 0 var(--s1);
   background: var(--ink);
   color: var(--paper-raised);
+  border: 2px solid var(--paper-raised);
   font-size: 0.75rem;
 }
 
@@ -1184,6 +1321,7 @@ button.glass[aria-pressed='true'] {
   min-width: 76px;
   padding: var(--s3) var(--s2) var(--s2);
   border-color: transparent;
+  border-radius: var(--r-chip);
   background: transparent;
   color: var(--ink-soft);
   font-size: 0.8125rem;
@@ -1191,6 +1329,7 @@ button.glass[aria-pressed='true'] {
 
 .frame-list button[aria-pressed='true'] {
   background: var(--paper-sunk);
+  border-color: var(--line);
   color: var(--ink);
 }
 
@@ -1254,6 +1393,7 @@ button.glass[aria-pressed='true'] {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

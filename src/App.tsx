@@ -67,8 +67,9 @@ export function App() {
         <div className="brand">
           <svg className="mark" viewBox="0 0 24 24" aria-hidden="true">
             <g transform="rotate(8 12 12)">
-              <rect x="7" y="1.5" width="10" height="21" rx="1.2" />
-              <path d="M9 3.5h6v4.5H9zM9 9.75h6v4.5H9zM9 16h6v4.5H9z" />
+              <rect x="6.5" y="1.5" width="11" height="21" rx="3" />
+              <path d="M9 4.5h6v4H9zM9 10h6v4H9z" />
+              <path className="mark-heart" d="M12 20.2c-3-2-3.4-4-2-4.8.9-.5 1.7 0 2 .8.3-.8 1.1-1.3 2-.8 1.4.8 1 2.8-2 4.8z" />
             </g>
           </svg>
           <h1>Photobooth</h1>

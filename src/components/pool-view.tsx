@@ -2,7 +2,7 @@ import type { Frame } from '../lib/frames.ts'
 import { photoFile, type Photo } from '../lib/photo-pool.ts'
 import type { SlotContent } from '../lib/render-frame.ts'
 import { saveFiles } from '../lib/save-files.ts'
-import { Icon } from './icons.tsx'
+import { Icon, Mascot } from './icons.tsx'
 import { LayoutPicker } from './layout-picker.tsx'
 
 type Props = {
@@ -29,7 +29,12 @@ export function PoolView({ photos, frames, frame, slots, onFrame, onToggle, onFl
         <LayoutPicker frames={frames} frame={frame} onFrame={onFrame} />
       </div>
 
-      {photos.length === 0 && <p className="empty">The pool is empty. Shoot or upload photos first.</p>}
+      {photos.length === 0 && (
+        <p className="empty">
+          <Mascot />
+          The pool is empty. Shoot or upload photos first.
+        </p>
+      )}
       <ul className="sheet">
         {photos.map((photo, index) => {
           const order = slots.findIndex((slot) => slot.photoId === photo.id)
